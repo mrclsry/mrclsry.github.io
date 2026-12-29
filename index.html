@@ -6,28 +6,31 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
 <link rel="shortcut icon" href="assets/images/1697030048861-modified-128x128.png" type="image/x-icon">
 <meta name="description" content="Marcelius Surya Wijaya — Data Center staff at Indomobil Group, cyber security enthusiast specializing in penetration testing, network security, and IT automation.">
-<title>Marcelius Surya Wijaya — Cyber Security & IT Infrastructure</title>
+<title>Marcelius Surya Wijaya — Cyber Security &amp; IT Infrastructure</title>
 <link rel="canonical" href="https://mrclsry.github.io/">
 
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mrclsry.github.io/">
-<meta property="og:title" content="Marcelius Surya Wijaya — Cyber Security & IT Infrastructure">
+<meta property="og:title" content="Marcelius Surya Wijaya — Cyber Security &amp; IT Infrastructure">
 <meta property="og:description" content="Data Center staff at Indomobil Group, cyber security enthusiast specializing in penetration testing, network security, and IT automation.">
-<meta property="og:image" content="https://mrclsry.github.io/assets/images/profile.jpg">
+<meta property="og:image" content="https://mrclsry.github.io/assets/images/share.jpg">
 <meta property="og:site_name" content="Marcelius Surya Wijaya">
 
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Marcelius Surya Wijaya — Cyber Security & IT Infrastructure">
+<meta name="twitter:title" content="Marcelius Surya Wijaya — Cyber Security &amp; IT Infrastructure">
 <meta name="twitter:description" content="Data Center staff at Indomobil Group, cyber security enthusiast specializing in penetration testing, network security, and IT automation.">
-<meta name="twitter:image" content="https://mrclsry.github.io/assets/images/profile.jpg">
+<meta name="twitter:image" content="https://mrclsry.github.io/assets/images/share.jpg">
 
-<link rel="preload" href="https://fonts.googleapis.com/css?family=Jost:400,500,600,700,800&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Jost:400,500,600,700,800&display=swap"></noscript>
-<link rel="stylesheet" href="assets/css/main.css?v=20260823">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<link rel="stylesheet" href="assets/css/main.css?v=20261229">
 <script>
-  (function(){
-    var t = localStorage.getItem('theme');
-    if (t) document.documentElement.setAttribute('data-theme', t);
+  (function () {
+    var d = document.documentElement, t = null;
+    try { t = localStorage.getItem('theme'); } catch (e) {}
+    d.classList.add('js');
+    d.setAttribute('data-theme', t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
   })();
 </script>
 <script type="application/ld+json">
@@ -59,397 +62,337 @@
 </head>
 <body>
 
+<a class="skip" href="#main">Skip to content</a>
+
 <header class="nav" id="siteNav">
-  <div class="container nav-inner">
-    <a class="brand" href="#home"><span class="dot">&#9679;</span> Marcelius Surya Wijaya</a>
-    <nav class="nav-links" id="navLinks">
-      <a href="#experience">Experience</a>
-      <a href="#projects">Projects</a>
-      <a href="#skills">Skills</a>
-      <a href="#organizations">Organizations</a>
-      <a href="#volunteering">Volunteering</a>
-      <a href="#contact">Contact</a>
+  <div class="wrap nav-inner">
+    <a class="brand" href="#home">Marcelius Surya Wijaya</a>
+    <nav class="nav-links" id="navLinks" aria-label="Main">
+      <a href="#experience" style="--c:var(--blue)">Experience</a>
+      <a href="#projects" style="--c:var(--orange)">Projects</a>
+      <a href="#skills" style="--c:var(--green)">Skills</a>
+      <a href="#organizations" style="--c:var(--yellow)">Organizations</a>
+      <a href="#volunteering" style="--c:var(--rose)">Volunteering</a>
+      <a href="#contact" style="--c:var(--aqua)">Contact</a>
     </nav>
     <div class="nav-actions">
-      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
-        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch between light and dark">
+        <svg class="sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
       </button>
-      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu"><span></span></button>
+      <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><i></i></button>
     </div>
   </div>
 </header>
 
-<main>
+<svg class="run" id="run" aria-hidden="true"></svg>
+
+<main id="main">
 
 <section class="hero" id="home">
-  <div class="container hero-grid">
-    <div>
-      <div class="hero-kicker reveal"><span class="pulse"></span> Open to Cyber Security & IT Infrastructure opportunities</div>
-      <h1 class="reveal">Hi, I'm <span class="grad">Marcelius</span> — I secure and automate enterprise IT.</h1>
-      <div class="hero-role reveal"><span id="heroRole"></span><span class="cursor">|</span></div>
-      <p class="hero-desc reveal">
-        I work in the Data Center division at <strong>Indomobil Group</strong>, where I focus on network security monitoring, penetration testing, and building PowerShell/Python automation for enterprise IT operations. I graduated from Bina Nusantara University with a major in Computer Science, specializing in Cyber Security.
-      </p>
-      <div class="hero-actions reveal">
-        <a class="btn btn-primary" href="https://www.linkedin.com/in/marcelius-surya-wijaya/" target="_blank" rel="noopener">Connect on LinkedIn</a>
-        <a class="btn btn-ghost" href="#projects">View Projects</a>
-      </div>
-      <div class="hero-meta reveal">
-        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-5.4-7-11a7 7 0 0 1 14 0c0 5.6-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg> East Jakarta, Indonesia</div>
-        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg> Data Center, Indomobil Group</div>
-        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 3 6v6c0 5 4 8 9 10 5-2 9-5 9-10V6l-9-4Z"/></svg> BINUS University — Cyber Security</div>
-      </div>
-    </div>
-    <div class="hero-photo-wrap reveal">
-      <div class="hero-photo-ring"></div>
-      <div class="hero-photo">
-        <img src="assets/images/profile.jpg" alt="Marcelius Surya Wijaya">
-      </div>
-    </div>
-  </div>
-
-  <div class="container" style="margin-top:88px;">
-    <div class="stats reveal">
-      <div><strong>2.5+ yrs</strong><span>IT & Security Experience</span></div>
-      <div><strong>PowerShell / Python</strong><span>Automation Expert</span></div>
-      <div><strong>OWASP</strong><span>Top 10 (Web & Mobile)</span></div>
-      <div><strong>Cloud & On-Prem</strong><span>Infrastructure Design</span></div>
-    </div>
-  </div>
-</section>
-
-<section id="experience">
-  <div class="container">
-    <div class="section-head reveal">
-      <div class="eyebrow">Career</div>
-      <h2 class="section-title">Experience</h2>
-      <p class="section-sub">Enterprise cyber security and IT infrastructure work.</p>
-    </div>
-
-    <div class="timeline">
-      <div class="card exp-card reveal">
-        <div class="exp-logo exp-logo-white"><img src="assets/images/logo-indomobil-512x512.png" alt="Indomobil Group"></div>
-        <div>
-          <div class="exp-head">
-            <span class="exp-company">Indomobil Group</span>
-            <span class="exp-duration">2 yrs 6 mos · East Jakarta, Jakarta, Indonesia · On-site</span>
-          </div>
-
-          <div class="exp-role">
-            <div class="exp-role-title">Data Center · Full-time</div>
-            <div class="exp-role-sub">Feb 2025 — Present · 1 yr 6 mos</div>
-          </div>
-
-          <div class="exp-role">
-            <div class="exp-role-title">IT Infrastructure and Architecture · Internship</div>
-            <div class="exp-role-sub">Feb 2024 — Jan 2025 · 1 yr</div>
-            <ul class="exp-bullets">
-              <li>Implemented network security controls and monitored logs from CheckPoint and Sentinel to detect and prevent internal and external threats.</li>
-              <li>Designed and executed proof-of-concept penetration tests for web applications and in-house Android apps, covering phishing, brute-force attacks, SQL injection, XSS, and DDoS.</li>
-              <li>Conducted static/dynamic analysis, app reverse engineering, network interception, and secure authentication/storage testing using MobSF, Burp Suite, Frida, JADX, and APKTool.</li>
-              <li>Identified and documented vulnerabilities against the OWASP / OWASP Mobile Top 10 and collaborated with developers to remediate and verify fixes.</li>
-              <li>Planned and designed network infrastructure, including topology optimization, device configuration, and integration between hardware and software.</li>
-              <li>Maintained network and server performance through monitoring, routine maintenance, and data analysis to ensure stability and efficiency.</li>
-              <li>Assisted with email and IP address data collection for operational and security purposes.</li>
-            </ul>
-          </div>
-
-          <div class="tag-row">
-            <span class="tag">Network Security</span>
-            <span class="tag">Threat Analysis</span>
-            <span class="tag">Penetration Testing</span>
-            <span class="tag">Burp Suite</span>
-            <span class="tag">MobSF · Frida · JADX</span>
-            <span class="tag">OWASP Top 10</span>
-            <span class="tag">CheckPoint & Sentinel</span>
-          </div>
+  <div class="wrap">
+    <h1><span class="first">Marcelius</span> <span class="last">Surya Wijaya</span></h1>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="lede">I secure and automate enterprise IT.</p>
+        <p class="avail">Data Center staff at Indomobil Group in Jakarta. Open to cyber security and IT infrastructure opportunities.</p>
+        <div class="actions">
+          <a class="btn btn-solid" href="#projects">See my projects</a>
+          <a class="btn" href="https://www.linkedin.com/in/marcelius-surya-wijaya/" target="_blank" rel="noopener">Connect on LinkedIn</a>
         </div>
+      </div>
+      <div class="rig" id="rig">
+        <nav class="ports" aria-label="Jump to a section">
+          <a class="port" href="#experience" style="--c:var(--blue)">Experience<span class="led"></span><span class="socket"></span></a>
+          <a class="port" href="#projects" style="--c:var(--orange)">Projects<span class="led"></span><span class="socket"></span></a>
+          <a class="port" href="#skills" style="--c:var(--green)">Skills<span class="led"></span><span class="socket"></span></a>
+          <a class="port" href="#organizations" style="--c:var(--yellow)">Organizations<span class="led"></span><span class="socket"></span></a>
+          <a class="port" href="#volunteering" style="--c:var(--rose)">Volunteering<span class="led"></span><span class="socket"></span></a>
+          <a class="port" href="#contact" style="--c:var(--aqua)">Contact<span class="led"></span><span class="socket"></span></a>
+        </nav>
+        <canvas aria-hidden="true"></canvas>
+        <span class="grommet"></span>
+        <p class="hint" aria-hidden="true">Pull out a cable and plug it into any port to go there.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section id="projects">
-  <div class="container">
-    <div class="section-head reveal">
-      <div class="eyebrow">Selected Work</div>
-      <h2 class="section-title">Projects</h2>
-      <p class="section-sub">Enterprise tools I designed and built to automate and secure IT operations at Indomobil Group.</p>
+<section class="section" id="about" aria-label="About">
+  <div class="wrap">
+    <div class="about">
+      <img src="assets/images/portrait.webp" width="700" height="830" alt="Marcelius Surya Wijaya" loading="lazy">
+      <div>
+        <p class="big">I work in the Data Center division at <strong>Indomobil Group</strong>, where I focus on network security monitoring, penetration testing, and building PowerShell/Python automation for enterprise IT operations. I graduated from Bina Nusantara University with a major in Computer Science, specializing in Cyber Security.</p>
+        <dl class="facts">
+          <div><dt>Based in</dt><dd>East Jakarta, Indonesia</dd></div>
+          <div><dt>Works at</dt><dd>Data Center, Indomobil Group</dd></div>
+          <div><dt>Studied</dt><dd>Cyber Security, BINUS University</dd></div>
+        </dl>
+      </div>
     </div>
+    <ul class="stats">
+      <li><strong data-since="2024-02" data-short>2.5+ yrs</strong><span>IT &amp; security experience</span></li>
+      <li><strong>PowerShell&nbsp;/ Python</strong><span>Automation expert</span></li>
+      <li><strong>OWASP</strong><span>Top 10 (web &amp; mobile)</span></li>
+      <li><strong>Cloud &amp; On-Prem</strong><span>Infrastructure design</span></li>
+    </ul>
+  </div>
+</section>
 
-    <div class="project-grid">
-      <div class="card project-card reveal">
-        <div class="project-top">
-          <div class="project-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/></svg>
-          </div>
-          <span class="badge-private"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> Private Enterprise Project</span>
+<section class="section" id="experience" style="--c:var(--blue)">
+  <div class="wrap">
+    <div class="head"><span class="jack" aria-hidden="true"><span class="led"></span></span><h2 class="title">Experience</h2></div>
+    <p class="sub">Enterprise cyber security and IT infrastructure work.</p>
+    <article class="body job">
+      <div><img class="job-logo" src="assets/images/logo-indomobil.webp" width="360" height="512" alt="Indomobil Group" loading="lazy"></div>
+      <div>
+        <h3>Indomobil Group</h3>
+        <p class="job-meta"><span data-since="2024-02">2 yrs 6 mos</span>, on-site in East Jakarta, Indonesia</p>
+        <div class="role">
+          <h4>Data Center, full-time</h4>
+          <p class="when">Feb 2025 to present, <span data-since="2025-02">1 yr 6 mos</span></p>
         </div>
-        <h3>Enterprise PC Provisioning System</h3>
-        <div class="project-org">IT Support Tool</div>
-        <p class="project-desc">
-          An automated PC/laptop provisioning system that turns a multi-hour manual IT setup into a guided, one-USB workflow — pairing a PowerShell/WinForms deployment tool with a Python (Flask) + MySQL backend.
-        </p>
-        <ul class="project-highlights">
-          <li>Automates disk partitioning, software installation, Active Directory domain join, and EDR enrollment for every new company device</li>
-          <li>Syncs asset and deployment data into the corporate inventory system via a secured REST API</li>
-          <li>Zero-trust by design: no credentials are ever stored in the distributed tool — secrets are released only after an HMAC-SHA256 authentication gate verifies live Active Directory credentials</li>
-          <li>All directory communication runs over Kerberos-sealed and signed LDAP</li>
-        </ul>
-        <div class="tag-row">
-          <span class="tag">PowerShell</span>
-          <span class="tag">WinForms</span>
-          <span class="tag">Python · Flask</span>
-          <span class="tag">MySQL</span>
-          <span class="tag">Active Directory</span>
-          <span class="tag">HMAC-SHA256</span>
+        <div class="role">
+          <h4>IT Infrastructure and Architecture, internship</h4>
+          <p class="when">Feb 2024 to Jan 2025, 1 yr</p>
+          <ul class="points">
+            <li>Implemented network security controls and monitored logs from CheckPoint and Sentinel to detect and prevent internal and external threats.</li>
+            <li>Designed and executed proof-of-concept penetration tests for web applications and in-house Android apps, covering phishing, brute-force attacks, SQL injection, XSS, and DDoS.</li>
+            <li>Conducted static/dynamic analysis, app reverse engineering, network interception, and secure authentication/storage testing using MobSF, Burp Suite, Frida, JADX, and APKTool.</li>
+            <li>Identified and documented vulnerabilities against the OWASP / OWASP Mobile Top 10 and collaborated with developers to remediate and verify fixes.</li>
+            <li>Planned and designed network infrastructure, including topology optimization, device configuration, and integration between hardware and software.</li>
+            <li>Maintained network and server performance through monitoring, routine maintenance, and data analysis to ensure stability and efficiency.</li>
+            <li>Assisted with email and IP address data collection for operational and security purposes.</li>
+          </ul>
         </div>
+        <p class="with"><b>Worked with</b> Network Security, Threat Analysis, Penetration Testing, Burp Suite, MobSF · Frida · JADX, OWASP Top 10, CheckPoint &amp; Sentinel</p>
       </div>
+    </article>
+  </div>
+</section>
 
-      <div class="card project-card reveal">
-        <div class="project-top">
-          <div class="project-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.2"/><path d="M5 20c1.2-3.4 4-5 7-5s5.8 1.6 7 5"/><path d="M17.5 7.5 19 9l2.5-2.5"/></svg>
+<section class="section" id="projects" style="--c:var(--orange)">
+  <div class="wrap">
+    <div class="head"><span class="jack" aria-hidden="true"><span class="led"></span></span><h2 class="title">Projects</h2></div>
+    <p class="sub">Enterprise tools I designed and built to automate and secure IT operations at Indomobil Group. Open a drawer to look inside.</p>
+    <div class="body rack">
+      <article class="unit open">
+        <h3><button class="face" type="button" aria-expanded="true" aria-controls="unit-1">
+          <span class="led"></span>
+          <span><span class="face-title">Enterprise PC Provisioning System</span><span class="face-sub">IT Support Tool</span></span>
+          <span class="vents"></span>
+          <span class="handle"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></span>
+        </button></h3>
+        <div class="drawer" id="unit-1"><div><div class="drawer-in">
+          <div>
+            <p class="big">An automated PC/laptop provisioning system that turns a multi-hour manual IT setup into a guided, one-USB workflow — pairing a PowerShell/WinForms deployment tool with a Python (Flask) + MySQL backend.</p>
+            <p class="with"><b>Built with</b> PowerShell, WinForms, Python · Flask, MySQL, Active Directory, HMAC-SHA256</p>
+            <p class="private"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Private enterprise project, so the code is not public.</p>
           </div>
-          <span class="badge-private"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> Private Enterprise Project</span>
-        </div>
-        <h3>User Account Management System</h3>
-        <div class="project-org">Data Center Tools</div>
-        <p class="project-desc">
-          A PowerShell (WinForms) automation tool that streamlines the entire Active Directory user lifecycle for the IT team, replacing a series of manual, error-prone admin tasks with a guided point-and-click workflow.
-        </p>
-        <ul class="project-highlights">
-          <li>Creates accounts individually or in bulk from pasted new-hire templates, with duplicate-account checking</li>
-          <li>Bulk-disables and relocates resigned employees' accounts, auto-detecting records from pasted HR data</li>
-          <li>Edits user domains/logons with a live email-alias (proxyAddress) preview before applying changes</li>
-          <li>Pulls pending new-hire requests directly from an internal HR ticketing API into the account-creation form</li>
-          <li>Remotely triggers AD Connect Delta Sync over WinRM so changes propagate to AD instantly</li>
+          <ul class="points">
+            <li>Automates disk partitioning, software installation, Active Directory domain join, and EDR enrollment for every new company device</li>
+            <li>Syncs asset and deployment data into the corporate inventory system via a secured REST API</li>
+            <li>Zero-trust by design: no credentials are ever stored in the distributed tool — secrets are released only after an HMAC-SHA256 authentication gate verifies live Active Directory credentials</li>
+            <li>All directory communication runs over Kerberos-sealed and signed LDAP</li>
+          </ul>
+        </div></div></div>
+      </article>
+      <article class="unit">
+        <h3><button class="face" type="button" aria-expanded="false" aria-controls="unit-2">
+          <span class="led"></span>
+          <span><span class="face-title">User Account Management System</span><span class="face-sub">Data Center Tools</span></span>
+          <span class="vents"></span>
+          <span class="handle"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></span>
+        </button></h3>
+        <div class="drawer" id="unit-2"><div><div class="drawer-in">
+          <div>
+            <p class="big">A PowerShell (WinForms) automation tool that streamlines the entire Active Directory user lifecycle for the IT team, replacing a series of manual, error-prone admin tasks with a guided point-and-click workflow.</p>
+            <p class="with"><b>Built with</b> PowerShell, WinForms, Active Directory, WinRM, LDAP Security, REST API</p>
+            <p class="private"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Private enterprise project, so the code is not public.</p>
+          </div>
+          <ul class="points">
+            <li>Creates accounts individually or in bulk from pasted new-hire templates, with duplicate-account checking</li>
+            <li>Bulk-disables and relocates resigned employees' accounts, auto-detecting records from pasted HR data</li>
+            <li>Edits user domains/logons with a live email-alias (proxyAddress) preview before applying changes</li>
+            <li>Pulls pending new-hire requests directly from an internal HR ticketing API into the account-creation form</li>
+            <li>Remotely triggers AD Connect Delta Sync over WinRM so changes propagate to AD instantly</li>
+          </ul>
+        </div></div></div>
+      </article>
+      <article class="unit">
+        <h3><button class="face" type="button" aria-expanded="false" aria-controls="unit-3">
+          <span class="led"></span>
+          <span><span class="face-title">Password Policy Security Hardening</span><span class="face-sub">Application Security Enhancement</span></span>
+          <span class="vents"></span>
+          <span class="handle"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></span>
+        </button></h3>
+        <div class="drawer" id="unit-3"><div><div class="drawer-in">
+          <div>
+            <p class="big">Identified and remediated critical authentication vulnerabilities in an enterprise .NET application, replacing unsecured password change functionality with a robust password policy enforcement system.</p>
+            <p class="with"><b>Covers</b> .NET, Authentication Security, Password Policy, OWASP Top 10, Security Hardening, Vulnerability Assessment</p>
+            <p class="private"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Private enterprise project, so the code is not public.</p>
+          </div>
+          <ul class="points">
+            <li>Discovered and documented authentication gaps in the password change process that posed significant security risks</li>
+            <li>Designed and implemented a comprehensive password policy feature with strength requirements, expiration, history tracking, and complexity rules</li>
+            <li>Integrated HMAC-based validation to prevent password manipulation and brute-force attacks</li>
+            <li>Conducted security testing to verify the implementation against OWASP authentication standards</li>
+            <li>Provided documentation and recommendations for future authentication hardening efforts</li>
+          </ul>
+        </div></div></div>
+      </article>
+      <article class="unit">
+        <h3><button class="face" type="button" aria-expanded="false" aria-controls="unit-4">
+          <span class="led"></span>
+          <span><span class="face-title">Mobile App Security Assessment</span><span class="face-sub">Penetration Testing &amp; Vulnerability Research</span></span>
+          <span class="vents"></span>
+          <span class="handle"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></span>
+        </button></h3>
+        <div class="drawer" id="unit-4"><div><div class="drawer-in">
+          <div>
+            <p class="big">Conducted comprehensive penetration testing on enterprise mobile applications, discovering critical API security vulnerabilities that allowed unauthorized access and data manipulation as an administrative user.</p>
+            <p class="with"><b>Covers</b> Mobile Penetration Testing, API Security, Burp Suite, MobSF · Frida, Privilege Escalation, OWASP Mobile Top 10, Data Integrity</p>
+            <p class="private"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Private enterprise project, so the code is not public.</p>
+          </div>
+          <ul class="points">
+            <li>Identified unprotected and inadequately secured API endpoints exposed to unauthorized access</li>
+            <li>Exploited privilege escalation vulnerabilities to gain administrative-level access to sensitive data</li>
+            <li>Demonstrated capability to modify real production data, exposing critical business and user data integrity risks</li>
+            <li>Conducted static and dynamic analysis using MobSF, Burp Suite, and Frida for comprehensive coverage</li>
+            <li>Provided detailed security recommendations including API authentication hardening, role-based access control (RBAC), and data validation strategies</li>
+            <li>Documented findings against OWASP Mobile Top 10 standards for remediation guidance</li>
+          </ul>
+        </div></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="skills" style="--c:var(--green)">
+  <div class="wrap">
+    <div class="head"><span class="jack" aria-hidden="true"><span class="led"></span></span><h2 class="title">Skills &amp; Technologies</h2></div>
+    <p class="sub">The tools and disciplines I use across security testing, infrastructure, and automation.</p>
+    <div class="body">
+      <div class="skillset">
+        <h3>Cyber Security</h3>
+        <ul class="tapes">
+          <li class="tape">Network Security</li>
+          <li class="tape">Threat Analysis</li>
+          <li class="tape">Penetration Testing</li>
+          <li class="tape">Burp Suite</li>
+          <li class="tape">MobSF</li>
+          <li class="tape">Frida</li>
+          <li class="tape">JADX / APKTool</li>
+          <li class="tape">OWASP Top 10 (Web &amp; Mobile)</li>
+          <li class="tape">CheckPoint &amp; Sentinel</li>
         </ul>
-        <div class="tag-row">
-          <span class="tag">PowerShell</span>
-          <span class="tag">WinForms</span>
-          <span class="tag">Active Directory</span>
-          <span class="tag">WinRM</span>
-          <span class="tag">LDAP Security</span>
-          <span class="tag">REST API</span>
-        </div>
       </div>
-
-      <div class="card project-card reveal">
-        <div class="project-top">
-          <div class="project-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s-7-5.4-7-11a7 7 0 0 1 14 0c0 5.6-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
-          </div>
-          <span class="badge-private"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> Private Enterprise Project</span>
-        </div>
-        <h3>Password Policy Security Hardening</h3>
-        <div class="project-org">Application Security Enhancement</div>
-        <p class="project-desc">
-          Identified and remediated critical authentication vulnerabilities in an enterprise .NET application, replacing unsecured password change functionality with a robust password policy enforcement system.
-        </p>
-        <ul class="project-highlights">
-          <li>Discovered and documented authentication gaps in the password change process that posed significant security risks</li>
-          <li>Designed and implemented a comprehensive password policy feature with strength requirements, expiration, history tracking, and complexity rules</li>
-          <li>Integrated HMAC-based validation to prevent password manipulation and brute-force attacks</li>
-          <li>Conducted security testing to verify the implementation against OWASP authentication standards</li>
-          <li>Provided documentation and recommendations for future authentication hardening efforts</li>
+      <div class="skillset">
+        <h3>Infrastructure &amp; Automation</h3>
+        <ul class="tapes">
+          <li class="tape">Active Directory / LDAP</li>
+          <li class="tape">PowerShell &amp; WinForms</li>
+          <li class="tape">WinRM / PSRemoting</li>
+          <li class="tape">Azure AD Connect</li>
+          <li class="tape">Python &amp; Flask</li>
+          <li class="tape">MySQL</li>
+          <li class="tape">REST APIs &amp; JWT</li>
         </ul>
-        <div class="tag-row">
-          <span class="tag">.NET</span>
-          <span class="tag">Authentication Security</span>
-          <span class="tag">Password Policy</span>
-          <span class="tag">OWASP Top 10</span>
-          <span class="tag">Security Hardening</span>
-          <span class="tag">Vulnerability Assessment</span>
-        </div>
       </div>
-
-      <div class="card project-card reveal">
-        <div class="project-top">
-          <div class="project-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="4" width="10" height="16" rx="2"/><path d="M9 9h6M9 13h6M9 17h2"/></svg>
-          </div>
-          <span class="badge-private"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> Private Enterprise Project</span>
-        </div>
-        <h3>Mobile App Security Assessment</h3>
-        <div class="project-org">Penetration Testing & Vulnerability Research</div>
-        <p class="project-desc">
-          Conducted comprehensive penetration testing on enterprise mobile applications, discovering critical API security vulnerabilities that allowed unauthorized access and data manipulation as an administrative user.
-        </p>
-        <ul class="project-highlights">
-          <li>Identified unprotected and inadequately secured API endpoints exposed to unauthorized access</li>
-          <li>Exploited privilege escalation vulnerabilities to gain administrative-level access to sensitive data</li>
-          <li>Demonstrated capability to modify real production data, exposing critical business and user data integrity risks</li>
-          <li>Conducted static and dynamic analysis using MobSF, Burp Suite, and Frida for comprehensive coverage</li>
-          <li>Provided detailed security recommendations including API authentication hardening, role-based access control (RBAC), and data validation strategies</li>
-          <li>Documented findings against OWASP Mobile Top 10 standards for remediation guidance</li>
+      <div class="skillset">
+        <h3>Development</h3>
+        <ul class="tapes">
+          <li class="tape">HTML / CSS / JavaScript</li>
+          <li class="tape">Python</li>
+          <li class="tape">Quality Assurance</li>
+          <li class="tape">Front-end &amp; Back-end Fundamentals</li>
         </ul>
-        <div class="tag-row">
-          <span class="tag">Mobile Penetration Testing</span>
-          <span class="tag">API Security</span>
-          <span class="tag">Burp Suite</span>
-          <span class="tag">MobSF · Frida</span>
-          <span class="tag">Privilege Escalation</span>
-          <span class="tag">OWASP Mobile Top 10</span>
-          <span class="tag">Data Integrity</span>
-        </div>
       </div>
     </div>
   </div>
 </section>
 
-<section id="skills">
-  <div class="container">
-    <div class="section-head reveal">
-      <div class="eyebrow">Toolbox</div>
-      <h2 class="section-title">Skills &amp; Technologies</h2>
-      <p class="section-sub">The tools and disciplines I use across security testing, infrastructure, and automation.</p>
-    </div>
-
-    <div class="skills-groups">
-      <div class="reveal">
-        <div class="skill-group-label"><span class="dotcolor"></span> Cyber Security</div>
-        <div class="skill-chips">
-          <span class="skill-chip">Network Security</span>
-          <span class="skill-chip">Threat Analysis</span>
-          <span class="skill-chip">Penetration Testing</span>
-          <span class="skill-chip">Burp Suite</span>
-          <span class="skill-chip">MobSF</span>
-          <span class="skill-chip">Frida</span>
-          <span class="skill-chip">JADX / APKTool</span>
-          <span class="skill-chip">OWASP Top 10 (Web & Mobile)</span>
-          <span class="skill-chip">CheckPoint &amp; Sentinel</span>
-        </div>
-      </div>
-      <div class="reveal">
-        <div class="skill-group-label"><span class="dotcolor"></span> Infrastructure &amp; Automation</div>
-        <div class="skill-chips">
-          <span class="skill-chip">Active Directory / LDAP</span>
-          <span class="skill-chip">PowerShell &amp; WinForms</span>
-          <span class="skill-chip">WinRM / PSRemoting</span>
-          <span class="skill-chip">Azure AD Connect</span>
-          <span class="skill-chip">Python &amp; Flask</span>
-          <span class="skill-chip">MySQL</span>
-          <span class="skill-chip">REST APIs &amp; JWT</span>
-        </div>
-      </div>
-      <div class="reveal">
-        <div class="skill-group-label"><span class="dotcolor"></span> Development</div>
-        <div class="skill-chips">
-          <span class="skill-chip">HTML / CSS / JavaScript</span>
-          <span class="skill-chip">Python</span>
-          <span class="skill-chip">Quality Assurance</span>
-          <span class="skill-chip">Front-end &amp; Back-end Fundamentals</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="organizations">
-  <div class="container">
-    <div class="section-head reveal">
-      <div class="eyebrow">Beyond Work</div>
-      <h2 class="section-title">Organizations</h2>
-      <p class="section-sub">Campus organizations where I built leadership and collaboration skills.</p>
-    </div>
-
-    <div class="org-grid">
-      <div class="card org-card reveal">
-        <div class="org-logo org-logo-white"><img src="assets/images/logo-kmk-only-1256x431.png" alt="Keluarga Mahasiswa Katolik BINUS"></div>
+<section class="section" id="organizations" style="--c:var(--yellow)">
+  <div class="wrap">
+    <div class="head"><span class="jack" aria-hidden="true"><span class="led"></span></span><h2 class="title">Organizations</h2></div>
+    <p class="sub">Campus organizations where I built leadership and collaboration skills.</p>
+    <div class="body pair">
+      <article class="org">
+        <div class="org-logo"><img src="assets/images/logo-kmk-only-1256x431.png" width="1256" height="431" alt="" loading="lazy"></div>
         <h3>Keluarga Mahasiswa Katolik BINUS</h3>
-        <p>&gt; Coordinator of Public Relations (2023)<br>&gt; Coordinator of Equipment (2022)<br>&gt; Vice President, New Student Admission (2022)</p>
-        <a class="btn btn-ghost btn-sm" href="Organization_KMK.html">Read More &rarr;</a>
-      </div>
-      <div class="card org-card reveal">
-        <div class="org-logo org-logo-white"><img src="assets/images/logo-himti-only-1256x445.png" alt="Himpunan Teknik Informatika BINUS"></div>
+        <ul class="points">
+          <li>Coordinator of Public Relations (2023)</li>
+          <li>Coordinator of Equipment (2022)</li>
+          <li>Vice President, New Student Admission (2022)</li>
+        </ul>
+        <a class="btn" href="Organization_KMK.html">More about my KMK roles</a>
+      </article>
+      <article class="org">
+        <div class="org-logo"><img src="assets/images/logo-himti-only-1256x445.png" width="1256" height="445" alt="" loading="lazy"></div>
         <h3>Himpunan Teknik Informatika BINUS</h3>
-        <p>&gt; Activist of Relations Division — Marketing<br>&gt; Staff of Concept and Design, HINGAR (2022)<br>&gt; Staff of Equipment, TECHNO (2022)<br>&gt; Assistant Lecturer, HIMTI Responsi (2022 — 2023)</p>
-        <a class="btn btn-ghost btn-sm" href="Organization_HIMTI.html">Read More &rarr;</a>
-      </div>
+        <ul class="points">
+          <li>Activist of Relations Division, Marketing (2022)</li>
+          <li>Staff of Concept and Design, HINGAR (2022)</li>
+          <li>Staff of Equipment, TECHNO (2022)</li>
+          <li>Assistant Lecturer, HIMTI Responsi (2022 to 2023)</li>
+        </ul>
+        <a class="btn" href="Organization_HIMTI.html">More about my HIMTI roles</a>
+      </article>
     </div>
   </div>
 </section>
 
-<section id="volunteering">
-  <div class="container">
-    <div class="section-head reveal">
-      <div class="eyebrow">Giving Back</div>
-      <h2 class="section-title">Volunteering</h2>
-      <p class="section-sub">Event and community contributions during my time at BINUS.</p>
-    </div>
-
-    <div class="card reveal" style="padding: 12px 32px;">
-      <div class="volunteer-list">
-        <div class="volunteer-item">
-          <div class="volunteer-num">1</div>
-          <div>
-            <h4>BINUS — Co-Host, Webinar PIT AIA — 2022</h4>
-            <ul>
-              <li>Opening the Zoom room for hosting the webinar</li>
-              <li>Contacting participants</li>
-              <li>Assisting with technical issues and documenting the proceedings</li>
-            </ul>
-          </div>
-        </div>
-        <div class="volunteer-item">
-          <div class="volunteer-num">2</div>
-          <div>
-            <h4>BINUS — Freshmen Leader &amp; Partner — 2022 — 2023</h4>
-            <ul>
-              <li>Assisted new students in adapting to university life by providing academic information and introducing campus organizations</li>
-              <li>Helped students navigate academic challenges</li>
-              <li>Monitored students' academic and non-academic progress, fostering two-way communication for a supportive university experience</li>
-            </ul>
-          </div>
-        </div>
-      </div>
+<section class="section" id="volunteering" style="--c:var(--rose)">
+  <div class="wrap">
+    <div class="head"><span class="jack" aria-hidden="true"><span class="led"></span></span><h2 class="title">Volunteering</h2></div>
+    <p class="sub">Event and community contributions during my time at BINUS.</p>
+    <div class="body pair">
+      <article class="vol">
+        <h3>Freshmen Leader &amp; Partner</h3>
+        <p class="when">BINUS, 2022 to 2023</p>
+        <ul class="points">
+          <li>Assisted new students in adapting to university life by providing academic information and introducing campus organizations</li>
+          <li>Helped students navigate academic challenges</li>
+          <li>Monitored students' academic and non-academic progress, fostering two-way communication for a supportive university experience</li>
+        </ul>
+      </article>
+      <article class="vol">
+        <h3>Co-Host, Webinar PIT AIA</h3>
+        <p class="when">BINUS, 2022</p>
+        <ul class="points">
+          <li>Opening the Zoom room for hosting the webinar</li>
+          <li>Contacting participants</li>
+          <li>Assisting with technical issues and documenting the proceedings</li>
+        </ul>
+      </article>
     </div>
   </div>
 </section>
 
-<section id="contact">
-  <div class="container">
-    <div class="contact-grid">
-      <div class="card contact-card reveal">
-        <div class="eyebrow">Get In Touch</div>
-        <h3>Let's work together</h3>
-        <p>I'm always open to discussions and collaborations. If you have ideas to share or are interested in working together, let's connect.</p>
-        <a class="btn btn-primary" href="https://www.linkedin.com/in/marcelius-surya-wijaya/" target="_blank" rel="noopener">Message me on LinkedIn</a>
-      </div>
-      <div class="card contact-card reveal">
-        <div class="contact-info">
-          <div class="contact-row">
-            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg></div>
-            <div><div class="label">Email</div><div class="value">marcelius.surya02@gmail.com</div></div>
-          </div>
-          <div class="contact-row">
-            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-5.4-7-11a7 7 0 0 1 14 0c0 5.6-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
-            <div><div class="label">Location</div><div class="value">Jakarta, Indonesia</div></div>
-          </div>
-        </div>
-      </div>
+<section class="section contact" id="contact" style="--c:var(--aqua)">
+  <div class="wrap">
+    <div class="head"><span class="jack" aria-hidden="true"><span class="led"></span></span><h2 class="contact-line">Let's work together</h2></div>
+    <p class="sub">I'm always open to discussions and collaborations. If you have ideas to share or are interested in working together, let's connect.</p>
+    <a class="mail" href="mailto:marcelius.surya02@gmail.com">marcelius.surya02@gmail.com</a>
+    <div class="actions">
+      <a class="btn btn-solid" href="https://www.linkedin.com/in/marcelius-surya-wijaya/" target="_blank" rel="noopener">Message me on LinkedIn</a>
     </div>
   </div>
 </section>
 
 </main>
 
-<footer class="site-footer">
-  <div class="container" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
-    <div>&copy; <span id="year"></span> Marcelius Surya Wijaya. All rights reserved.</div>
-    <div class="socials">
-      <a href="https://www.linkedin.com/in/marcelius-surya-wijaya/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/><path d="M10 9v12"/><path d="M10 13a4 4 0 0 1 8 0v8"/></svg></a>
-      <a href="mailto:marcelius.surya02@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg></a>
-    </div>
+<footer class="foot">
+  <div class="wrap">
+    <span>&copy; <span id="year">2026</span> Marcelius Surya Wijaya</span>
+    <nav aria-label="Profiles">
+      <a href="https://www.linkedin.com/in/marcelius-surya-wijaya/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:marcelius.surya02@gmail.com">Email</a>
+    </nav>
   </div>
 </footer>
 
-<button class="back-to-top" id="backToTop" aria-label="Back to top">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m18 15-6-6-6 6"/></svg>
-</button>
-
-<script src="assets/js/main.js"></script>
+<script src="assets/js/main.js?v=20261229"></script>
 </body>
 </html>
