@@ -93,3 +93,4 @@ main { position: relative; max-width: 480px; margin: 0 auto; background: var(--k
 .ucap p { margin-top: .7em; font-size: 1.09em; }
 .tabur { left: 0; top: 0; will-change: transform; }
 .kota + p { margin-top: 8px; }
+.kota.panjang { font-size: min(10vw, 2.9rem); }
