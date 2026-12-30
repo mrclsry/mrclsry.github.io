@@ -192,19 +192,7 @@ html:not(.js) .hint, html:not(.js) .grommet { display: none; }
 /* About */
 #about { padding-top: clamp(28px, 4vw, 56px); }
 .about { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 80px); align-items: center; }
-/* the photo sits under the same six cables that open the page */
-.arch { position: relative; width: 100%; max-width: 520px; aspect-ratio: 500 / 612; }
-.arch img { position: absolute; left: 12.6%; top: 10.3%; width: 74.8%; height: 88.1%; object-fit: cover; object-position: 46% 50%; border-radius: 999px 999px 0 0; }
-.arch svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(4px 5px 0 var(--shade)); }
-.arch path { fill: none; stroke-dasharray: 1; }
-.arch .edge { stroke: color-mix(in srgb, var(--c) 68%, #000); stroke-width: 8.6; }
-.arch .core { stroke: var(--c); stroke-width: 6.2; }
-.arch .hi { stroke: #fff; stroke-opacity: .5; stroke-width: 1.5; transform: translate(-1.2px, -1.2px); }
-.arch rect { fill: #14181a; stroke: var(--panel-line); stroke-width: 1.5; }
-@media (prefers-reduced-motion: no-preference) {
-  .js .arch path { stroke-dashoffset: 1; transition: stroke-dashoffset 1.3s cubic-bezier(.5, 0, .2, 1) calc(var(--i) * 90ms); }
-  .js .arch.in path { stroke-dashoffset: 0; }
-}
+.about img { width: 100%; border-radius: 10px; box-shadow: 0 16px 0 -8px var(--shade); }
 .about .big { font-size: clamp(1.2rem, 2vw, 1.6rem); line-height: 1.45; text-wrap: pretty; }
 .facts { margin-top: 36px; border-top: 1px solid var(--line); }
 .facts > div { display: grid; grid-template-columns: 11ch 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
@@ -449,7 +437,7 @@ html:not(.js) .hint, html:not(.js) .grommet { display: none; }
   .about, .pair, .subgrid { grid-template-columns: minmax(0, 1fr); }
   .pair { gap: 48px; }
   .title { font-size: min(2.05rem, 8.1vw); }
-  .arch { max-width: 330px; }
+  .about img { aspect-ratio: 1; object-fit: cover; }
   .stats { --gap: 14px; gap: 26px var(--gap); }
   .flag { padding: 38px 13px 16px; }
   .stats strong { font-size: 1.12rem; font-variation-settings: 'wdth' 96; }
