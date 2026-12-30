@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
-<link rel="stylesheet" href="assets/css/main.css?v=20261229">
+<link rel="stylesheet" href="assets/css/main.css?v=20261230b">
 <script>
   (function () {
     var d = document.documentElement, t = null;
@@ -112,7 +112,7 @@
         </nav>
         <canvas aria-hidden="true"></canvas>
         <span class="grommet"></span>
-        <p class="hint" aria-hidden="true">Pull out a cable and plug it into any port to go there.</p>
+        <p class="hint" aria-hidden="true"><b id="links">6 of 6 cables connected.</b> Pull out a cable and plug it into any port to go there.</p>
       </div>
     </div>
   </div>
@@ -121,7 +121,7 @@
 <section class="section" id="about" aria-label="About">
   <div class="wrap">
     <div class="about">
-      <img src="assets/images/portrait.webp" width="700" height="830" alt="Marcelius Surya Wijaya" loading="lazy">
+      <div class="arch io"><img src="assets/images/portrait.webp" width="700" height="830" alt="Marcelius Surya Wijaya" loading="lazy"><svg viewBox="0 0 500 612" aria-hidden="true"><g style="--c:var(--aqua);--i:5"><path class="edge" pathLength="1" d="M6 600V250A244 244 0 0 1 494 250V600"/><path class="core" pathLength="1" d="M6 600V250A244 244 0 0 1 494 250V600"/><path class="hi" pathLength="1" d="M6 600V250A244 244 0 0 1 494 250V600"/></g><g style="--c:var(--rose);--i:4"><path class="edge" pathLength="1" d="M16 600V250A234 234 0 0 1 484 250V600"/><path class="core" pathLength="1" d="M16 600V250A234 234 0 0 1 484 250V600"/><path class="hi" pathLength="1" d="M16 600V250A234 234 0 0 1 484 250V600"/></g><g style="--c:var(--yellow);--i:3"><path class="edge" pathLength="1" d="M26 600V250A224 224 0 0 1 474 250V600"/><path class="core" pathLength="1" d="M26 600V250A224 224 0 0 1 474 250V600"/><path class="hi" pathLength="1" d="M26 600V250A224 224 0 0 1 474 250V600"/></g><g style="--c:var(--green);--i:2"><path class="edge" pathLength="1" d="M36 600V250A214 214 0 0 1 464 250V600"/><path class="core" pathLength="1" d="M36 600V250A214 214 0 0 1 464 250V600"/><path class="hi" pathLength="1" d="M36 600V250A214 214 0 0 1 464 250V600"/></g><g style="--c:var(--orange);--i:1"><path class="edge" pathLength="1" d="M46 600V250A204 204 0 0 1 454 250V600"/><path class="core" pathLength="1" d="M46 600V250A204 204 0 0 1 454 250V600"/><path class="hi" pathLength="1" d="M46 600V250A204 204 0 0 1 454 250V600"/></g><g style="--c:var(--blue);--i:0"><path class="edge" pathLength="1" d="M56 600V250A194 194 0 0 1 444 250V600"/><path class="core" pathLength="1" d="M56 600V250A194 194 0 0 1 444 250V600"/><path class="hi" pathLength="1" d="M56 600V250A194 194 0 0 1 444 250V600"/></g><rect x="-4" y="590" width="70" height="18" rx="5"/><rect x="434" y="590" width="70" height="18" rx="5"/></svg></div>
       <div>
         <p class="big">I work in the Data Center division at <strong>Indomobil Group</strong>, where I focus on network security monitoring, penetration testing, and building PowerShell/Python automation for enterprise IT operations. I graduated from Bina Nusantara University with a major in Computer Science, specializing in Cyber Security.</p>
         <dl class="facts">
@@ -131,11 +131,11 @@
         </dl>
       </div>
     </div>
-    <ul class="stats">
-      <li><strong data-since="2024-02" data-short>2.5+ yrs</strong><span>IT &amp; security experience</span></li>
-      <li><strong>PowerShell&nbsp;/ Python</strong><span>Automation expert</span></li>
-      <li><strong>OWASP</strong><span>Top 10 (web &amp; mobile)</span></li>
-      <li><strong>Cloud &amp; On-Prem</strong><span>Infrastructure design</span></li>
+    <ul class="stats io">
+      <li style="--c:var(--blue)"><div class="flag"><strong data-since="2024-02" data-short>2.5+ yrs</strong><span>IT &amp; security experience</span></div></li>
+      <li style="--c:var(--orange)"><div class="flag"><strong>PowerShell&nbsp;/ Python</strong><span>Automation expert</span></div></li>
+      <li style="--c:var(--green)"><div class="flag"><strong>OWASP</strong><span>Top 10 (web &amp; mobile)</span></div></li>
+      <li style="--c:var(--yellow)"><div class="flag"><strong>Cloud &amp; <span class="nb">On-Prem</span></strong><span>Infrastructure design</span></div></li>
     </ul>
   </div>
 </section>
@@ -144,13 +144,18 @@
   <div class="wrap">
     <div class="head"><span class="jack" aria-hidden="true"><span class="led"></span></span><h2 class="title">Experience</h2></div>
     <p class="sub">Enterprise cyber security and IT infrastructure work.</p>
-    <article class="body job">
+    <div class="body career" aria-hidden="true">
+      <div class="leg" style="flex-grow:12"><i></i><b>Internship</b><span>Feb 2024</span></div>
+      <div class="leg now" style="flex-grow:23" data-months="2025-02"><i></i><b>Full-time</b><span>Feb 2025 to now</span></div>
+      <span class="jack lit"><span class="led lit"></span></span>
+    </div>
+    <article class="job card">
       <div><img class="job-logo" src="assets/images/logo-indomobil.webp" width="360" height="512" alt="Indomobil Group" loading="lazy"></div>
       <div>
         <h3>Indomobil Group</h3>
         <p class="job-meta"><span data-since="2024-02">2 yrs 6 mos</span>, on-site in East Jakarta, Indonesia</p>
         <div class="role">
-          <h4>Data Center, full-time</h4>
+          <h4><span class="led" aria-hidden="true"></span>Data Center, full-time</h4>
           <p class="when">Feb 2025 to present, <span data-since="2025-02">1 yr 6 mos</span></p>
         </div>
         <div class="role">
@@ -181,7 +186,7 @@
         <h3><button class="face" type="button" aria-expanded="true" aria-controls="unit-1">
           <span class="led"></span>
           <span><span class="face-title">Enterprise PC Provisioning System</span><span class="face-sub">IT Support Tool</span></span>
-          <span class="vents"></span>
+          <span class="vents"><i></i><i></i><i></i></span>
           <span class="handle"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></span>
         </button></h3>
         <div class="drawer" id="unit-1"><div><div class="drawer-in">
@@ -202,7 +207,7 @@
         <h3><button class="face" type="button" aria-expanded="false" aria-controls="unit-2">
           <span class="led"></span>
           <span><span class="face-title">User Account Management System</span><span class="face-sub">Data Center Tools</span></span>
-          <span class="vents"></span>
+          <span class="vents"><i></i><i></i><i></i></span>
           <span class="handle"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></span>
         </button></h3>
         <div class="drawer" id="unit-2"><div><div class="drawer-in">
@@ -224,7 +229,7 @@
         <h3><button class="face" type="button" aria-expanded="false" aria-controls="unit-3">
           <span class="led"></span>
           <span><span class="face-title">Password Policy Security Hardening</span><span class="face-sub">Application Security Enhancement</span></span>
-          <span class="vents"></span>
+          <span class="vents"><i></i><i></i><i></i></span>
           <span class="handle"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></span>
         </button></h3>
         <div class="drawer" id="unit-3"><div><div class="drawer-in">
@@ -246,7 +251,7 @@
         <h3><button class="face" type="button" aria-expanded="false" aria-controls="unit-4">
           <span class="led"></span>
           <span><span class="face-title">Mobile App Security Assessment</span><span class="face-sub">Penetration Testing &amp; Vulnerability Research</span></span>
-          <span class="vents"></span>
+          <span class="vents"><i></i><i></i><i></i></span>
           <span class="handle"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></span>
         </button></h3>
         <div class="drawer" id="unit-4"><div><div class="drawer-in">
@@ -318,7 +323,7 @@
     <div class="head"><span class="jack" aria-hidden="true"><span class="led"></span></span><h2 class="title">Organizations</h2></div>
     <p class="sub">Campus organizations where I built leadership and collaboration skills.</p>
     <div class="body pair">
-      <article class="org">
+      <article class="org card">
         <div class="org-logo"><img src="assets/images/logo-kmk-only-1256x431.png" width="1256" height="431" alt="" loading="lazy"></div>
         <h3>Keluarga Mahasiswa Katolik BINUS</h3>
         <ul class="points">
@@ -328,7 +333,7 @@
         </ul>
         <a class="btn" href="Organization_KMK.html">More about my KMK roles</a>
       </article>
-      <article class="org">
+      <article class="org card">
         <div class="org-logo"><img src="assets/images/logo-himti-only-1256x445.png" width="1256" height="445" alt="" loading="lazy"></div>
         <h3>Himpunan Teknik Informatika BINUS</h3>
         <ul class="points">
@@ -348,35 +353,35 @@
     <div class="head"><span class="jack" aria-hidden="true"><span class="led"></span></span><h2 class="title">Volunteering</h2></div>
     <p class="sub">Event and community contributions during my time at BINUS.</p>
     <div class="body pair">
-      <article class="vol">
-        <h3>Freshmen Leader &amp; Partner</h3>
-        <p class="when">BINUS, 2022 to 2023</p>
+      <article class="vol"><span class="strap" aria-hidden="true"></span><div class="badge">
+        <header><h3>Freshmen Leader &amp; Partner</h3><p class="when">BINUS, 2022 to 2023</p></header>
         <ul class="points">
           <li>Assisted new students in adapting to university life by providing academic information and introducing campus organizations</li>
           <li>Helped students navigate academic challenges</li>
           <li>Monitored students' academic and non-academic progress, fostering two-way communication for a supportive university experience</li>
         </ul>
-      </article>
-      <article class="vol">
-        <h3>Co-Host, Webinar PIT AIA</h3>
-        <p class="when">BINUS, 2022</p>
+      </div></article>
+      <article class="vol"><span class="strap" aria-hidden="true"></span><div class="badge">
+        <header><h3>Co-Host, Webinar PIT AIA</h3><p class="when">BINUS, 2022</p></header>
         <ul class="points">
           <li>Opening the Zoom room for hosting the webinar</li>
           <li>Contacting participants</li>
           <li>Assisting with technical issues and documenting the proceedings</li>
         </ul>
-      </article>
+      </div></article>
     </div>
   </div>
 </section>
 
 <section class="section contact" id="contact" style="--c:var(--aqua)">
   <div class="wrap">
-    <div class="head"><span class="jack" aria-hidden="true"><span class="led"></span></span><h2 class="contact-line">Let's work together</h2></div>
+    <div class="power"><span class="jack" aria-hidden="true"><span class="led"></span></span><h2 class="contact-line">Let's work together</h2>
     <p class="sub">I'm always open to discussions and collaborations. If you have ideas to share or are interested in working together, let's connect.</p>
     <a class="mail" href="mailto:marcelius.surya02@gmail.com">marcelius.surya02@gmail.com</a>
     <div class="actions">
       <a class="btn btn-solid" href="https://www.linkedin.com/in/marcelius-surya-wijaya/" target="_blank" rel="noopener">Message me on LinkedIn</a>
+      <button class="btn" id="copyMail" type="button">Copy email address</button>
+    </div>
     </div>
   </div>
 </section>
@@ -393,6 +398,6 @@
   </div>
 </footer>
 
-<script src="assets/js/main.js?v=20261229"></script>
+<script src="assets/js/main.js?v=20261230b"></script>
 </body>
 </html>

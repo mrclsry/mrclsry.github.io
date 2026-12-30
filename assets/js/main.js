@@ -10,8 +10,15 @@
   var themeBtn = $("#themeToggle");
   if (themeBtn) themeBtn.addEventListener("click", function () {
     var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    root.setAttribute("data-theme", next);
     try { localStorage.setItem("theme", next); } catch (e) { /* private mode */ }
+    function apply() { root.setAttribute("data-theme", next); }
+    if (!document.startViewTransition || reduced.matches) { apply(); return; }
+    var b = themeBtn.getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2;
+    var far = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+    document.startViewTransition(apply).ready.then(function () {
+      root.animate({ clipPath: ["circle(0 at " + x + "px " + y + "px)", "circle(" + far + "px at " + x + "px " + y + "px)"] },
+        { duration: 650, easing: "cubic-bezier(.4,0,.2,1)", pseudoElement: "::view-transition-new(root)" });
+    }).catch(function () { /* transition skipped, theme is already applied */ });
   });
 
   /* ---------- Menu ---------- */
@@ -40,18 +47,48 @@
     el.textContent = [y && y + (y > 1 ? " yrs" : " yr"), r && r + (r > 1 ? " mos" : " mo")].filter(Boolean).join(" ");
   });
 
+  $$("[data-months]").forEach(function (el) {
+    var p = el.getAttribute("data-months").split("-"), now = new Date();
+    el.style.flexGrow = Math.max(6, (now.getFullYear() - p[0]) * 12 + now.getMonth() + 1 - p[1]);
+  });
+
+  /* ---------- Play once when seen ---------- */
+  $$(".io").forEach(function (el) {
+    if (!("IntersectionObserver" in window)) { el.classList.add("in"); return; }
+    new IntersectionObserver(function (es, o) {
+      if (es[es.length - 1].isIntersecting) { el.classList.add("in"); o.disconnect(); }
+    }, { threshold: 0.25 }).observe(el);
+  });
+
+  /* ---------- Copy email ---------- */
+  var copy = $("#copyMail");
+  if (copy) copy.addEventListener("click", function () {
+    var mail = $(".mail"), done = function (t) { copy.textContent = t; setTimeout(function () { copy.textContent = "Copy email address"; }, 2200); };
+    function pick() { var s = window.getSelection(), g = document.createRange(); g.selectNodeContents(mail); s.removeAllRanges(); s.addRange(g); done("Selected, now copy it"); }
+    if (navigator.clipboard) navigator.clipboard.writeText(mail.textContent).then(function () { done("Copied"); }, pick); else pick();
+  });
+
+  /* ---------- Boot order, fans only turn while the rack is on screen ---------- */
+  $$(".unit").forEach(function (u, i) { u.style.setProperty("--n", i); });
+  $$(".points").forEach(function (l) { $$("li", l).forEach(function (li, i) { li.style.setProperty("--n", i); }); });
+  var rack = $(".rack");
+  if (rack && "IntersectionObserver" in window) new IntersectionObserver(function (es) {
+    rack.classList.toggle("near", es[es.length - 1].isIntersecting);
+  }).observe(rack);
+
   /* ---------- Rack drawers ---------- */
   $$(".face").forEach(function (face) {
     face.addEventListener("click", function () {
       var open = face.getAttribute("aria-expanded") !== "true";
       face.setAttribute("aria-expanded", String(open));
+      face.closest(".unit").classList.add("booted");
       face.closest(".unit").classList.toggle("open", open);
     });
   });
 
   /* ---------- Label tapes print when seen ---------- */
   $$(".skillset").forEach(function (set) {
-    $$(".tape", set).forEach(function (t, i) { t.style.setProperty("--i", i); });
+    $$(".tape", set).forEach(function (t, i) { t.style.setProperty("--i", i); t.style.setProperty("--r", [-1.1, .7, -.4, 1.2, -.8, .5][(i * 5 + set.offsetTop) % 6 | 0] + "deg"); });
     if (!("IntersectionObserver" in window)) { set.classList.add("printed"); return; }
     new IntersectionObserver(function (es, o) {
       if (es[0].isIntersecting) { set.classList.add("printed"); o.disconnect(); }
@@ -65,7 +102,7 @@
 
   var COLORS = ["#1e62f0", "#ff6a13", "#17a651", "#ffc800", "#d1358f", "#12b8c4"];
   var canvas = $("canvas", rig), ctx = canvas.getContext("2d");
-  var ports = $$(".port", rig), N = 24;
+  var ports = $$(".port", rig), N = 24, linksUp = $("#links");
   var G = {};            // rig geometry, in rig pixels
   var cables = COLORS.map(function (c, i) {
     return { i: i, color: c, dark: mix(c, 0, 0.34), light: mix(c, 255, 0.5), pts: [], port: i, state: "out", t: 0, end: { x: 0, y: 0 } };
@@ -215,6 +252,8 @@
       p.classList.toggle("lit", !!c);
       p.style.setProperty("--c", c ? c.color : COLORS[i]);
     });
+    var up = cables.filter(function (k) { return k.state === "in"; }).length;
+    if (linksUp) linksUp.textContent = up + " of 6 cables connected.";
   }
   function fly(c, dur, delay) {
     c.state = "fly"; c.from = { x: c.end.x, y: c.end.y }; c.dur = reduced.matches ? 1 : dur; c.t = performance.now() + (reduced.matches ? 0 : delay || 0);
@@ -281,7 +320,7 @@
 
   /* ---------- The run down the page ---------- */
   var NS = "http://www.w3.org/2000/svg";
-  var sections = ports.map(function (p) { return $(p.getAttribute("href")); });
+  var sections = ports.map(function (p) { return $(p.getAttribute("href")); }), navLinks = $$("a", links);
   var lines = COLORS.map(function (c) {
     var g = document.createElementNS(NS, "g"), o = { parts: [] };
     g.style.setProperty("--c", c);
@@ -330,6 +369,8 @@
     lines.forEach(function (l, i) {
       var reached = line >= l.jy || end;
       $(".jack", sections[i]).classList.toggle("lit", reached);
+      sections[i].classList.toggle("on", reached);
+      navLinks[i].classList.toggle("up", reached);
       if (!reached && next < 0) next = i;
     });
     lines.forEach(function (l, i) {
