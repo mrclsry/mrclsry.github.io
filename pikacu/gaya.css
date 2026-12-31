@@ -130,9 +130,9 @@ main { position: relative; max-width: 480px; margin: 0 auto; background: var(--l
 .gelas { left: 50%; z-index: 2; }
 
 .lautan { left: 50%; width: 100px; height: 100px; margin: -50px; border-radius: 50%; background: radial-gradient(circle, #84492a, #5a331c 62%, #3b2114); }
-.latte { left: 50%; width: min(74vw, 340px); margin-left: calc(min(74vw, 340px) / -2); }
+.latte { left: 50%; width: min(46vw, 220px); margin-left: calc(min(46vw, 220px) / -2); }
 .latte svg { width: 100%; height: auto; overflow: visible; }
-.kecil { left: 50%; top: 0; width: var(--kc); height: var(--kc); margin: calc(var(--kc) / -2); border-width: 5px; will-change: transform; }
+.kecil { left: 50%; top: 0; width: var(--kc); height: var(--kc); margin: calc(var(--kc) / -2); border-width: 4px; border-radius: 16px; will-change: transform; }
 .tahun { font-size: min(31vw, 9.6rem); line-height: .9; }
 .ucap { left: 40px; right: 40px; }
 .ucap h2 { font-size: var(--t-judul); }

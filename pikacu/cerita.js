@@ -49,7 +49,7 @@
   var tgl = start.toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
   var nM = D.momen.length, nN = D.nginep.length, nS = D.senang.length, nD = D.sedih.length, nH = D.harapan.length, nF = D.favorit.foto.length;
   /* every photo gets its own full-size turn: longer moments simply take more scroll (unit: screens) */
-  var AW = 0.8, mul = [], tot = AW; D.momen.forEach(function (m) { m.f = [].concat(m.foto); mul.push(tot); m.l = 1.15 + 0.55 * (m.f.length - 1); tot += m.l; }); var LG = tot; tot += 1.2;
+  var AW = 0.8, mul = [], tot = AW; D.momen.forEach(function (m) { m.f = [].concat(m.foto); mul.push(tot); m.l = 1.15 + 0.55 * (m.f.length - 1); tot += m.l; }); var LG = tot, GL = 1.15, nG = D.lagi.foto.length; tot += nG * GL + 0.05;
   function babak(id, suasana, tinggi, isi) { return '<section class="babak" id="' + id + '" data-suasana="' + suasana + '" style="height:' + tinggi + 'svh"><div class="panggung">' + isi + "</div></section>"; }
   function balon(list) { return list.map(function (t, i) { return '<div class="balon n" style="--ekor:' + (i % 2 ? 74 : 26) + '%">' + tx(t) + "</div>"; }).join(""); }
   /* reduplicated words (diem-diem) stay on one line */
@@ -63,7 +63,7 @@
 
     babak("dekat", "hangat", (tot + 1) * 100, '<div class="teks atas buka"><h2 class="gede bab">Terus kita makin deket</h2><p class="pengantar">' + tx(D.ceritaDekat) + "</p></div>" + D.momen.map(function (m, i) {
       return m.f.map(function (x, k) { return '<div class="roti" data-i="' + i + '" data-k="' + k + '" style="z-index:' + (k ? 0 : 1) + '">' + foto(x, m.judul) + "</div>"; }).reverse().join("") + '<div class="label">' + e(m.bulan) + '</div><div class="teks ket"><h3 class="gede">' + tx(m.judul) + "</h3><p>" + tx(m.cerita) + "</p></div>";
-    }).join("") + '<div class="teks atas lagi"><h2 class="gede bab">' + e(D.lagi.judul) + "</h2></div>" + D.lagi.foto.map(function (x) { return '<div class="mini">' + foto(x, "Foto kita") + "</div>"; }).join("") + '<div class="pemanggang"><svg viewBox="0 0 300 172" style="overflow:visible"><path d="M40 164v8M260 164v8" stroke="' + K + '" stroke-width="14" stroke-linecap="round"/><g class="tuas"><path d="M286 62h18" stroke="' + K + '" stroke-width="16" stroke-linecap="round"/><path d="M288 62h15" stroke="#c68b52" stroke-width="8" stroke-linecap="round"/></g><path d="M10 164V52Q10 8 56 8H244Q290 8 290 52V164Z" fill="#fffaf0" stroke="' + K + '" stroke-width="4"/><path d="M10 164V134H290V164Z" fill="#7a4a2b" stroke="' + K + '" stroke-width="4"/><path d="M28 60Q28 26 58 25" fill="none" stroke="#ecd6b6" stroke-width="7" stroke-linecap="round"/><g class="muka" data-m="senang" transform="translate(150 78) scale(1.5)">' + wajah(0, 0, K) + '</g></svg></div><div class="tanah meja"></div>') +
+    }).join("") + '<div class="teks atas lagi"><h2 class="gede bab">' + e(D.lagi.judul) + "</h2></div>" + D.lagi.foto.map(function (g, n) { return g.map(function (x, i) { return '<div class="mini" data-n="' + n + '" data-i="' + i + '">' + foto(x, "Foto kita") + "</div>"; }).join(""); }).join("") + '<div class="pemanggang"><svg viewBox="0 0 300 172" style="overflow:visible"><path d="M40 164v8M260 164v8" stroke="' + K + '" stroke-width="14" stroke-linecap="round"/><g class="tuas"><path d="M286 62h18" stroke="' + K + '" stroke-width="16" stroke-linecap="round"/><path d="M288 62h15" stroke="#c68b52" stroke-width="8" stroke-linecap="round"/></g><path d="M10 164V52Q10 8 56 8H244Q290 8 290 52V164Z" fill="#fffaf0" stroke="' + K + '" stroke-width="4"/><path d="M10 164V134H290V164Z" fill="#7a4a2b" stroke="' + K + '" stroke-width="4"/><path d="M28 60Q28 26 58 25" fill="none" stroke="#ecd6b6" stroke-width="7" stroke-linecap="round"/><g class="muka" data-m="senang" transform="translate(150 78) scale(1.5)">' + wajah(0, 0, K) + '</g></svg></div><div class="tanah meja"></div>') +
 
     babak("nginep", "terang", (nN + 1) * 112, '<svg class="bukit b0" style="width:2400px" preserveAspectRatio="none"></svg><svg class="bukit b1" style="width:2400px" preserveAspectRatio="none"></svg><div class="teks atas jdl"><h2 class="gede bab">Pernah nginep di mana aja</h2></div>' + D.nginep.map(function (n, i) {
       return '<div class="halte"><div class="di pegas">' + foto(n.foto, n.tempat) + '<svg viewBox="0 0 54 46" fill="none" stroke="' + K + '" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M27 0L46 6L8 15L46 24L8 33L46 42"/></svg></div>' + rumah(i).replace('class="rumah"', 'class="di rumah"') + '</div><div class="teks atas nm"><h3 class="gede">' + e(n.tempat) + '</h3><p class="lembut"><b>' + e([n.kota, n.kapan].filter(Boolean).join(", ")) + "</b>" + (n.cerita ? "<br>" + e(n.cerita) : "") + "</p></div>";
@@ -106,6 +106,14 @@
   /* step down the type scale, never to a size outside it */
   function muat(n, langkah, ruang) { for (var i = 0; i < langkah.length; i++) { n.style.fontSize = langkah[i] + "rem"; if (n.offsetHeight <= ruang) return; } }
   function tinggi(list) { return Math.max.apply(0, list.map(function (n) { return n.offsetHeight; })); }
+  /* where the closing photos sit: first evenly along a heart, later in a loose pile that is higher at both sides */
+  function titik(n) {
+    var sx = (W - L.kc - 20) / 32, sy = Math.min(sx * 1.32, (H - L.kc - 56) / 29), t = [], pj = [0], i, k = 0;
+    for (i = 0; i <= 400; i++) { var a = i / 200 * Math.PI; t.push([16 * Math.pow(Math.sin(a), 3) * sx, -(13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a)) * sy]); if (i) pj.push(pj[i - 1] + Math.hypot(t[i][0] - t[i - 1][0], t[i][1] - t[i - 1][1])); }
+    L.cy = 28 + L.kc / 2 + 12 * sy + Math.max(0, (H - L.kc - 56 - 29 * sy) * 0.4);
+    L.hati = urut(n, function (j) { while (pj[k] < pj[400] * j / n) k++; return t[k]; });
+    L.tumpuk = urut(n, function (j) { var b = j < 7 ? 0 : j < 14 ? 1 : 2, m = b < 2 ? (j % 7 - 3) / 3 : [-1.02, 1.02, -0.72, 0.72, -1, 1][j - 14]; return [m * (W / 2 - 14) + (b === 1 ? (m < 0 ? 12 : -12) : 0), H - L.kc * (0.36 + b * 0.62 + (j === 18 || j === 19 ? 0.55 : 0)) + (1 - Math.abs(m)) * L.kc * 0.3, (j * 47 % 50) - 25]; });
+  }
   function layout() {
     W = app.clientWidth; H = $(".panggung").clientHeight; G = DK + Math.max(20, Math.min(56, H * 0.055)); CW = Math.max(84, Math.min(128, H * 0.155)); CH = CW * 146 / 120;
     css(app, "--g", G); css(app, "--cw", CW); $$(".ch").forEach(function (n) { n._g = 0; });
@@ -132,7 +140,7 @@
     n = $("#harapan"); css(n, "--g", DK + 12); x = $(".gelas", n); s = Math.min(200, H * 0.27); x.style.width = s + "px"; x.style.marginLeft = -s / 2 + "px"; x.style.bottom = DK + 6 + "px"; L.gt = 32 + $(".bab", n).offsetHeight + 24; L.gh = s * 0.95;
     $$(".gula", n).forEach(function (m) { m.style.top = L.gt + "px"; muat(m, [1.95, 1.56, 1.25], H - DK - 6 - L.gh - L.gt - 12); });
 
-    n = $("#tahun"); L.kc = Math.min(104, W * 0.25, H * 0.145); css(n, "--kc", L.kc); L.ry = Math.min(260, (H - DK - 40 - L.kc) / 2); L.cy = 24 + L.kc / 2 + L.ry; x = $(".latte", n); x.style.top = L.cy - x.offsetHeight / 2 + "px";
+    n = $("#tahun"); L.kc = Math.min(76, W * 0.158, H * 0.1); css(n, "--kc", L.kc); titik(D.akhir.length); x = $(".latte", n); x.style.top = L.cy - x.offsetHeight / 2 + "px";
     x = $(".tahun", n); x.style.top = H * 0.06 + "px"; s = $(".ucap", n); x.textContent = x.textContent || "2026"; s.style.top = H * 0.06 + x.offsetHeight + 20 + "px"; muat(s, [1, 0.89], H - s.offsetTop - DK - CH * 1.12 - 40);
 
     $$("w").forEach(function (w) { w._y = w.getBoundingClientRect().top + scrollY; });
@@ -179,12 +187,14 @@
         T(r, dep * 7 * pop + ff * sd * W * 1.25, mix(slot + (1 - m.up) * vis * (pop > 0 ? 0 : 1), L.rt + dep * 5, b) + ff * 40 - m.z * m.z * H * 0.9, (sd * 1.6 + dep * 3.4 * -sd) * pop + Math.sin(pop * Math.PI) * sd * -9 + ff * sd * 28 + m.z * sd * 14, mix(0.5, 1 - dep * 0.03, Math.min(1.02, b))); O(r, 1);
         r.style.zIndex = pop < 0.12 ? 0 : 1;
       });
-      /* last pop: the toaster throws out a whole tray of little ones */
+      /* last pops: the toaster throws out tray after tray of little ones, in rows of 2-3-2 or 3-2-3 */
       var w = q - LG, th = c.q(".lagi"), to = out(sg(w, 0.24, 0.4)); T(th, 0, (1 - to) * 28); O(th, to);
-      if (w > -0.12) { up = io(sg(w, -0.12, 0.02)); lever = w < 0.12 ? sg(w, 0, 0.1) : 1 - sg(w, 0.12, 0.15); sq = w < 0.12 ? sg(w, 0, 0.12) * 0.1 : -Math.sin(sg(w, 0.12, 0.3) * Math.PI * 3) * 0.08; }
+      if (w > -0.12) { var wg = w - Math.max(0, Math.min(nG - 1, Math.floor(w / GL))) * GL; up = io(sg(w, -0.12, 0.02)); lever = wg < 0.12 ? sg(wg, 0, 0.1) : 1 - sg(wg, 0.12, 0.15); sq = wg < 0.12 ? sg(wg, 0, 0.12) * 0.1 : -Math.sin(sg(wg, 0.12, 0.3) * Math.PI * 3) * 0.08; }
       (c.mn || (c.mn = c.a(".mini"))).forEach(function (n, i) {
-        var v = sg(w, 0.12 + i * 0.035, 0.34 + i * 0.035), b = back(v), kol = i % 3, x = W / 2 + (kol - 1) * L.mx - L.mw / 2, y = L.mt + Math.floor(i / 3) * L.my + (kol === 1 ? 8 : 0), sd = i % 2 ? 1 : -1;
-        T(n, mix(W / 2 - L.mw / 2, x, out(v)), mix(slot, y, b) - Math.sin(v * Math.PI) * 40, sd * (3 + i % 3) + (1 - v) * sd * 60, mix(0.7, 1, Math.min(1.04, b))); O(n, v > 0 ? 1 : 0);
+        var g = +n.dataset.n, k = +n.dataset.i, u = w - g * GL, sd = k % 2 ? 1 : -1, v = sg(u, 0.12 + k * 0.03, 0.34 + k * 0.03), b = back(v), z = g === nG - 1 ? 0 : sg(u, GL - 0.24 + k * 0.01, GL - 0.02 + k * 0.01);
+        if (v <= 0 || z >= 1) return O(n, 0);
+        var baris = n._b || (n._b = D.lagi.foto[g].length === 7 ? [2, 3, 2] : [3, 2, 3]), r = k < baris[0] ? 0 : k < baris[0] + baris[1] ? 1 : 2, kol = k - (r > 0 ? baris[0] : 0) - (r > 1 ? baris[1] : 0), x = W / 2 + (kol - (baris[r] - 1) / 2) * L.mx - L.mw / 2, y = L.mt + r * L.my;
+        T(n, mix(W / 2 - L.mw / 2, x, out(v)) + z * z * sd * 60, mix(slot, y, b) - Math.sin(v * Math.PI) * 40 - z * z * H * 0.95, sd * (3 + k % 3) + (1 - v) * sd * 60 + z * sd * 50, mix(0.7, 1, Math.min(1.04, b))); O(n, 1);
       });
       var bz = sg(q, 0.42, AW - 0.14); T(c.q(".buka"), 0, -bz * 40); O(c.q(".buka"), 1 - bz); if (q < 0.7) up = 1;
       T(oven, 0, (1 - up) * (vis + 20), 0, 1 + sq, 1 - sq); c.q(".tuas").setAttribute("transform", "translate(0 " + lever * 52 + ")"); mood(c.q(".pemanggang .muka"), sq < 0 || w > 0.12 ? "riang" : "senang");
@@ -262,8 +272,11 @@
       cup.style.top = cy + "px"; T(cup, 0, mix(H * 0.4, 0, out(sg(p, 0, 0.14))), 0, mix(0, 1, out(sg(p, 0, 0.1))) * mix(3, Math.hypot(W, H) / 38, io(sg(p, 0.06, 0.24))));
       c.a(".lh").forEach(function (l, i) { var n = l._l || (l._l = l.getTotalLength()), v = io(sg(p, 0.16 + i * 0.05, 0.3 + i * 0.05)); l.style.strokeDasharray = n; l.style.strokeDashoffset = n * (1 - v); l.style.strokeOpacity = v > 0 ? 1 : 0; if (i === 2) l.style.fillOpacity = sg(p, 0.36, 0.4); });
       var go = io(sg(p, 0.66, 0.76)), la = c.q(".latte"); T(la, 0, 0, 0, 1 + go * 0.5); O(la, 1 - go);
-      var A = c.n || (c.n = c.a(".kecil")), rx = Math.min(W / 2 - L.kc / 2 - 10, 180);
-      A.forEach(function (f, i) { var v = sg(p, 0.38 + i * 0.022, 0.48 + i * 0.022), b = back(v), an = -Math.PI / 2 + (i + 0.5) / A.length * Math.PI * 2, dr = sg(p, 0.64 + i * 0.008, 0.76 + i * 0.008); T(f, Math.cos(an) * rx * b, cy + Math.sin(an) * L.ry * b + dr * dr * H * 1.2, (i % 2 ? 5 : -5) * b + (1 - v) * 200 + dr * 90, Math.max(0.01, b)); O(f, v > 0 && dr < 1 ? 1 : 0); });
+      var A = c.n || (c.n = c.a(".kecil"));
+      A.forEach(function (f, i) {
+        var v = sg(p, 0.36 + i * 0.009, 0.46 + i * 0.009), b = back(v), dr = sg(p, 0.63 + (i * 7 % 20) * 0.005, 0.74 + (i * 7 % 20) * 0.005), d = dr * dr, h = L.hati[i], t0 = L.tumpuk[i], sd = i % 2 ? 1 : -1;
+        T(f, mix(h[0] * b, t0[0], d), mix(cy + h[1] * b, t0[1], d) - Math.sin(sg(dr, 0.86, 1) * Math.PI) * 7, sd * 5 * b + (1 - v) * 200 + d * (t0[2] - sd * 5), Math.max(0.01, b)); O(f, v > 0 ? 1 : 0);
+      });
       var yr = c.q(".tahun"), n = sg(p, 0.76, 0.86), tx = n > 0.45 ? "2027" : "2026", sp = Math.abs(Math.cos(n * Math.PI)); if (yr.textContent !== tx) yr.textContent = tx; var a1 = back(sg(p, 0.7, 0.77)); T(yr, 0, 0, 0, Math.max(0, a1) * (n > 0 && n < 1 ? 1.06 : 1), Math.max(0, a1) * Math.max(0.05, sp)); O(yr, a1 > 0.02 ? 1 : 0);
       var u = c.q(".ucap"), o = out(sg(p, 0.86, 0.94)); T(u, 0, (1 - o) * 30); O(u, o);
       var j = io(sg(p, 0.72, 0.9)), kiss = sg(p, 0.92, 0.98); s._t0 = s._t1 = 0; chr(k, mix(-CW * 1.4, W / 2 - CW * 1.02, j), g, j * 14, kiss * 9, 1.08, 1.08); chr(s, mix(W + 30, W / 2 + CW * 0.02, j), g, j * 14, -kiss * 9, 1.08, 1.08); mood(k, kiss > 0 ? "cinta" : "riang"); mood(s, kiss > 0 ? "cinta" : "riang");
