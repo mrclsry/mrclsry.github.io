@@ -49,7 +49,7 @@
   var tgl = start.toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
   var nM = D.momen.length, nN = D.nginep.length, nS = D.senang.length, nD = D.sedih.length, nH = D.harapan.length, nF = D.favorit.foto.length;
   /* every photo gets its own full-size turn: longer moments simply take more scroll (unit: screens) */
-  var AW = 0.8, mul = [], tot = AW; D.momen.forEach(function (m) { m.f = [].concat(m.foto); mul.push(tot); m.l = 1.15 + 0.55 * (m.f.length - 1); tot += m.l; }); tot -= 0.2;
+  var AW = 0.8, mul = [], tot = AW; D.momen.forEach(function (m) { m.f = [].concat(m.foto); mul.push(tot); m.l = 1.15 + 0.55 * (m.f.length - 1); tot += m.l; }); var LG = tot; tot += 1.2;
   function babak(id, suasana, tinggi, isi) { return '<section class="babak" id="' + id + '" data-suasana="' + suasana + '" style="height:' + tinggi + 'svh"><div class="panggung">' + isi + "</div></section>"; }
   function balon(list) { return list.map(function (t, i) { return '<div class="balon n" style="--ekor:' + (i % 2 ? 74 : 26) + '%">' + tx(t) + "</div>"; }).join(""); }
   /* reduplicated words (diem-diem) stay on one line */
@@ -63,7 +63,7 @@
 
     babak("dekat", "hangat", (tot + 1) * 100, '<div class="teks atas buka"><h2 class="gede bab">Terus kita makin deket</h2><p class="pengantar">' + tx(D.ceritaDekat) + "</p></div>" + D.momen.map(function (m, i) {
       return m.f.map(function (x, k) { return '<div class="roti" data-i="' + i + '" data-k="' + k + '" style="z-index:' + (k ? 0 : 1) + '">' + foto(x, m.judul) + "</div>"; }).reverse().join("") + '<div class="label">' + e(m.bulan) + '</div><div class="teks ket"><h3 class="gede">' + tx(m.judul) + "</h3><p>" + tx(m.cerita) + "</p></div>";
-    }).join("") + '<div class="pemanggang"><svg viewBox="0 0 300 172" style="overflow:visible"><path d="M40 164v8M260 164v8" stroke="' + K + '" stroke-width="14" stroke-linecap="round"/><g class="tuas"><path d="M286 62h18" stroke="' + K + '" stroke-width="16" stroke-linecap="round"/><path d="M288 62h15" stroke="#c68b52" stroke-width="8" stroke-linecap="round"/></g><path d="M10 164V52Q10 8 56 8H244Q290 8 290 52V164Z" fill="#fffaf0" stroke="' + K + '" stroke-width="4"/><path d="M10 164V134H290V164Z" fill="#7a4a2b" stroke="' + K + '" stroke-width="4"/><path d="M28 60Q28 26 58 25" fill="none" stroke="#ecd6b6" stroke-width="7" stroke-linecap="round"/><g class="muka" data-m="senang" transform="translate(150 78) scale(1.5)">' + wajah(0, 0, K) + '</g></svg></div><div class="tanah meja"></div>') +
+    }).join("") + '<div class="teks atas lagi"><h2 class="gede bab">' + e(D.lagi.judul) + "</h2></div>" + D.lagi.foto.map(function (x) { return '<div class="mini">' + foto(x, "Foto kita") + "</div>"; }).join("") + '<div class="pemanggang"><svg viewBox="0 0 300 172" style="overflow:visible"><path d="M40 164v8M260 164v8" stroke="' + K + '" stroke-width="14" stroke-linecap="round"/><g class="tuas"><path d="M286 62h18" stroke="' + K + '" stroke-width="16" stroke-linecap="round"/><path d="M288 62h15" stroke="#c68b52" stroke-width="8" stroke-linecap="round"/></g><path d="M10 164V52Q10 8 56 8H244Q290 8 290 52V164Z" fill="#fffaf0" stroke="' + K + '" stroke-width="4"/><path d="M10 164V134H290V164Z" fill="#7a4a2b" stroke="' + K + '" stroke-width="4"/><path d="M28 60Q28 26 58 25" fill="none" stroke="#ecd6b6" stroke-width="7" stroke-linecap="round"/><g class="muka" data-m="senang" transform="translate(150 78) scale(1.5)">' + wajah(0, 0, K) + '</g></svg></div><div class="tanah meja"></div>') +
 
     babak("nginep", "terang", (nN + 1) * 112, '<svg class="bukit b0" style="width:2400px" preserveAspectRatio="none"></svg><svg class="bukit b1" style="width:2400px" preserveAspectRatio="none"></svg><div class="teks atas jdl"><h2 class="gede bab">Pernah nginep di mana aja</h2></div>' + D.nginep.map(function (n, i) {
       return '<div class="halte"><div class="di pegas">' + foto(n.foto, n.tempat) + '<svg viewBox="0 0 54 46" fill="none" stroke="' + K + '" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M27 0L46 6L8 15L46 24L8 33L46 42"/></svg></div>' + rumah(i).replace('class="rumah"', 'class="di rumah"') + '</div><div class="teks atas nm"><h3 class="gede">' + e(n.tempat) + '</h3><p class="lembut"><b>' + e([n.kota, n.kapan].filter(Boolean).join(", ")) + "</b>" + (n.cerita ? "<br>" + e(n.cerita) : "") + "</p></div>";
@@ -117,6 +117,7 @@
     var ket = $$("#dekat .ket"), top = 20; [1.25, 1, 0.89].some(function (f) { ket.forEach(function (k) { k.style.fontSize = f + "rem"; }); s = Math.min((W - 64) * 1.08, H - DK - 24 - top - 34 - tinggi(ket)); return s > (f > 1 ? (W - 64) * 1.05 : W * 0.7); });
     top = L.rt = 20 + Math.max(0, Math.min(72, (H - DK - 78 - s - tinggi(ket)) * 0.4)); L.rh = s; L.r = s / 1.08; n = $("#dekat"); css(n, "--rh", s); css(n, "--r", L.r); css(n, "--g", DK + 8); ket.forEach(function (k) { k.style.top = top + s + 34 + "px"; });
     x = $("#dekat .pemanggang"); L.oh = x.offsetWidth * 172 / 300; x.style.bottom = DK + 8 - L.oh * 0.24 + "px";
+    L.mt = 32 + $(".lagi", n).offsetHeight + 16; x = H - DK - 8 - L.oh * 0.76 - 12 - L.mt; L.my = Math.min(x / 3, (W - 40) / 3 * 1.08); L.mw = Math.min((W - 40) / 3 - 8, L.my / 1.04 - 8); L.mx = Math.min(L.mw + 14, (W - 40) / 3); L.mt += Math.max(0, (x - L.my * 3) * 0.4); css(n, "--m", L.mw);
 
     n = $("#nginep"); var kf = Math.max(0.72, Math.min(1, H / 780)), dasar = DK + 58; css(n, "--hw", 210 * kf); css(n, "--g", dasar + 6);
     s = Math.min(W - 72, H - 32 - tinggi($$("#nginep .nm")) - 20 - (dasar + 90 * kf + 34)); css(n, "--r", s);
@@ -165,8 +166,8 @@
     S("dekat", function (p, c) {
       var B = c.b || (c.b = c.a(".roti")), M = c.m || (c.m = c.a(".label")), X = c.x || (c.x = c.a(".ket")), oven = c.o || (c.o = c.q(".pemanggang")), q = p * tot, up = 0, sq = 0, lever = 0, vis = L.oh * 0.76, slot = H - DK - 8 - vis + 26;
       D.momen.forEach(function (m, i) {
-        var u = q - mul[i], a1 = back(sg(u, 0.3, 0.42)), a2 = out(sg(u, 0.3, 0.44)), z = i === nM - 1 ? 0 : sg(u, m.l - 0.24, m.l - 0.1);
-        m.z = i === nM - 1 ? 0 : sg(u, m.l - 0.24, m.l);
+        var u = q - mul[i], a1 = back(sg(u, 0.3, 0.42)), a2 = out(sg(u, 0.3, 0.44)), z = sg(u, m.l - 0.24, m.l - 0.1);
+        m.z = sg(u, m.l - 0.24, m.l);
         if (u > -0.12 && u < 0.5) { up = io(sg(u, -0.12, 0.02)) * (1 - io(sg(u, 0.24, 0.42))); lever = u < 0.12 ? sg(u, 0, 0.1) : 1 - sg(u, 0.12, 0.15); sq = u < 0.12 ? sg(u, 0, 0.12) * 0.1 : -Math.sin(sg(u, 0.12, 0.26) * Math.PI * 2) * 0.09; }
         m.up = up; label(M[i], (W - L.r) / 2 + 12, L.rt + L.rh - 18 - z * 40, a1 * (1 - z), -3);
         T(X[i], 0, (1 - a2) * 28 - z * 24); O(X[i], a2 * (1 - z));
@@ -178,8 +179,15 @@
         T(r, dep * 7 * pop + ff * sd * W * 1.25, mix(slot + (1 - m.up) * vis * (pop > 0 ? 0 : 1), L.rt + dep * 5, b) + ff * 40 - m.z * m.z * H * 0.9, (sd * 1.6 + dep * 3.4 * -sd) * pop + Math.sin(pop * Math.PI) * sd * -9 + ff * sd * 28 + m.z * sd * 14, mix(0.5, 1 - dep * 0.03, Math.min(1.02, b))); O(r, 1);
         r.style.zIndex = pop < 0.12 ? 0 : 1;
       });
+      /* last pop: the toaster throws out a whole tray of little ones */
+      var w = q - LG, th = c.q(".lagi"), to = out(sg(w, 0.24, 0.4)); T(th, 0, (1 - to) * 28); O(th, to);
+      if (w > -0.12) { up = io(sg(w, -0.12, 0.02)); lever = w < 0.12 ? sg(w, 0, 0.1) : 1 - sg(w, 0.12, 0.15); sq = w < 0.12 ? sg(w, 0, 0.12) * 0.1 : -Math.sin(sg(w, 0.12, 0.3) * Math.PI * 3) * 0.08; }
+      (c.mn || (c.mn = c.a(".mini"))).forEach(function (n, i) {
+        var v = sg(w, 0.12 + i * 0.035, 0.34 + i * 0.035), b = back(v), kol = i % 3, x = W / 2 + (kol - 1) * L.mx - L.mw / 2, y = L.mt + Math.floor(i / 3) * L.my + (kol === 1 ? 8 : 0), sd = i % 2 ? 1 : -1;
+        T(n, mix(W / 2 - L.mw / 2, x, out(v)), mix(slot, y, b) - Math.sin(v * Math.PI) * 40, sd * (3 + i % 3) + (1 - v) * sd * 60, mix(0.7, 1, Math.min(1.04, b))); O(n, v > 0 ? 1 : 0);
+      });
       var bz = sg(q, 0.42, AW - 0.14); T(c.q(".buka"), 0, -bz * 40); O(c.q(".buka"), 1 - bz); if (q < 0.7) up = 1;
-      T(oven, 0, (1 - up) * (vis + 20), 0, 1 + sq, 1 - sq); c.q(".tuas").setAttribute("transform", "translate(0 " + lever * 52 + ")"); mood(c.q(".pemanggang .muka"), sq < 0 ? "riang" : "senang");
+      T(oven, 0, (1 - up) * (vis + 20), 0, 1 + sq, 1 - sq); c.q(".tuas").setAttribute("transform", "translate(0 " + lever * 52 + ")"); mood(c.q(".pemanggang .muka"), sq < 0 || w > 0.12 ? "riang" : "senang");
     }),
 
     S("nginep", function (p, c, t) {

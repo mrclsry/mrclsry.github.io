@@ -87,6 +87,8 @@ main { position: relative; max-width: 480px; margin: 0 auto; background: var(--l
 
 .roti { left: 50%; top: 0; width: var(--r); height: var(--rh); margin-left: calc(var(--r) / -2); padding: 14px; background: linear-gradient(#b06f38, #8a4e26); border: 4px solid var(--garis); border-radius: 30% 30% 10% 10% / 24% 24% 10% 10%; transform-origin: 50% 0; will-change: transform; z-index: 1; }
 .roti .foto { width: 100%; height: 100%; border-radius: 28% 28% 8% 8% / 22% 22% 8% 8%; }
+.mini { z-index: 1; left: 0; top: 0; width: var(--m); height: calc(var(--m) * 1.04); padding: 5px; background: linear-gradient(#b06f38, #8a4e26); border: 3px solid var(--garis); border-radius: 30% 30% 12% 12% / 25% 25% 12% 12%; will-change: transform; }
+.mini .foto { width: 100%; height: 100%; border-radius: 28% 28% 9% 9% / 23% 23% 9% 9%; }
 .pemanggang { left: 50%; width: min(74vw, 320px); margin-left: calc(min(74vw, 320px) / -2); transform-origin: 50% 100%; z-index: 2; will-change: transform; }
 .meja { z-index: 3; }
 .ket, #dekat .label { z-index: 4; }
