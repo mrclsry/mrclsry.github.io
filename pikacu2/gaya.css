@@ -76,9 +76,9 @@ main { position: relative; max-width: 480px; margin: 0 auto; background: var(--l
 
 /* ============ CHAPTERS ============ */
 .sampul { top: 9%; }
-.sampul h1 { font-size: min(23.5vw, 7rem); line-height: .86; }
+.sampul h1 { font-size: min(19vw, 5.6rem); line-height: .92; }
 .sampul h1 i { font-style: normal; display: block; }
-.sampul h1 .s { color: var(--kartu); -webkit-text-stroke: 10px var(--garis); paint-order: stroke fill; }
+.sampul h1 .s { color: var(--kartu); -webkit-text-stroke: 8px var(--garis); paint-order: stroke fill; }
 .sampul p { margin-top: var(--s6); }
 .panah { left: 50%; bottom: var(--s4); width: 28px; margin-left: -14px; }
 .hari, .awal { top: 10%; }
@@ -131,7 +131,8 @@ main { position: relative; max-width: 480px; margin: 0 auto; background: var(--l
 .latte { left: 50%; width: min(74vw, 340px); margin-left: calc(min(74vw, 340px) / -2); }
 .latte svg { width: 100%; height: auto; overflow: visible; }
 .kecil { left: 50%; top: 0; width: var(--kc); height: var(--kc); margin: calc(var(--kc) / -2); border-width: 5px; will-change: transform; }
-.tahun { font-size: min(34vw, 10.4rem); line-height: .9; }
+.tahun { font-size: min(31vw, 9.6rem); line-height: .9; }
+.ucap { left: 40px; right: 40px; }
 .ucap h2 { font-size: var(--t-judul); }
 .ucap p { margin-top: var(--s3); }
 .tabur { left: 0; top: 0; will-change: transform; pointer-events: none; }
