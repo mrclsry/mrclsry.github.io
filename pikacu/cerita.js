@@ -56,12 +56,12 @@
   function balon(list, cls) { return list.map(function (t, i) { return '<div class="balon ' + cls + '" style="left:26px;right:26px;padding:1em .95em;--ekor:' + (i % 2 ? 74 : 26) + '%">' + e(t) + "</div>"; }).join(""); }
 
   app.innerHTML =
-    babak("ketemu", 500, "--bg:#f7ead6", '<div class="tanah" style="--t:17%;--warna:#c68b52"></div><div class="teks judul"><h1 class="gede"><i>Kopi</i><i>&amp;</i><i class="s">Susu</i></h1><p>' + e(D.sampul) + '</p></div>' +
+    babak("ketemu", 500, "--bg:#f7ead6", '<div class="tanah" style="--t:17%;--warna:#c68b52"></div><div class="teks judul"><h1 class="gede"><i>' + e(D.judul[0]) + '</i><i class="s">' + e(D.judul[1]) + '</i></h1><p>' + e(D.sampul) + '</p></div>' +
       '<div class="teks awal"><h2 class="gede">Awal kita jalan</h2><p style="font-size:1.35rem;font-weight:700;margin-top:10px">' + e(start.toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" })) + '</p></div><div class="teks hari"><h2 class="gede">Sudah</h2><b class="gede">0</b><h2 class="gede">hari bareng</h2></div><div class="teks kisah"><p style="font-size:1.11em;font-weight:700">' + e(D.ceritaMulai) + "</p></div>" +
       '<div class="bingkai">' + foto(D.fotoSampul, "Foto berdua") + "</div>" + kopi() + susu() + '<div class="balon b1">' + e(D.sapaKopi) + '</div><div class="balon b2">' + e(D.sapaSusu) + "</div>" + hati() +
       '<svg class="panah" viewBox="0 0 30 40" fill="none" stroke="#2b160b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4V35M4 24L15 35L26 24"/></svg>') +
 
-    babak("dekat", nM * 92 + 60, "--bg:#c68b52", '<div class="tanah" style="--t:9%;--warna:#7a4a2b"></div><div class="teks buka" style="top:9%"><h2 class="gede jd">Terus kita makin dekat</h2></div>' + D.momen.map(function (m, i) { return '<h3 class="bulan gede">' + e(m.bulan) + '</h3>' + roti(m, i) + '<div class="teks ket"><h3 class="gede">' + e(m.judul) + "</h3><p>" + e(m.cerita) + "</p></div>"; }).join("") +
+    babak("dekat", (nM + 0.7) * 92 + 60, "--bg:#c68b52", '<div class="tanah" style="--t:9%;--warna:#7a4a2b"></div><div class="teks buka" style="top:9%"><h2 class="gede jd">Terus kita makin dekat</h2><p>' + e(D.ceritaDekat) + "</p></div>" + D.momen.map(function (m, i) { return '<h3 class="bulan gede">' + e(m.bulan) + '</h3>' + roti(m, i) + '<div class="teks ket"><h3 class="gede">' + e(m.judul) + "</h3><p>" + e(m.cerita) + "</p></div>"; }).join("") +
       '<div class="pemanggang"><svg viewBox="0 0 300 172" style="overflow:visible"><path d="M40 164v8M260 164v8" stroke="' + K + '" stroke-width="14" stroke-linecap="round"/><g class="tuas"><path d="M286 62h18" stroke="' + K + '" stroke-width="16" stroke-linecap="round"/><path d="M288 62h15" stroke="#c68b52" stroke-width="8" stroke-linecap="round"/></g><path d="M10 164V52Q10 8 56 8H244Q290 8 290 52V164Z" fill="#fffaf0" stroke="' + K + '" stroke-width="4"/><path d="M10 164V134H290V164Z" fill="#7a4a2b" stroke="' + K + '" stroke-width="4"/><path d="M28 60Q28 26 58 25" fill="none" stroke="#ecd6b6" stroke-width="7" stroke-linecap="round"/><g class="muka" data-m="senang" transform="translate(150 78) scale(1.5)">' + wajah(0, 0, K) + "</g></svg></div>") +
 
     babak("nginep", (nN + 1) * 112, "--bg:#f0d6b1", '<svg class="bukit b0" style="width:2400px" preserveAspectRatio="none"></svg><svg class="bukit b1" style="width:2400px" preserveAspectRatio="none"></svg><div class="teks jdl"><h2 class="gede jd">Pernah nginep di mana aja</h2></div>' + D.nginep.map(function (n, i) {
@@ -108,7 +108,7 @@
     W = app.clientWidth; H = $(".panggung").clientHeight;
     $("#ketemu .judul").style.top = H * 0.09 + "px";
     $$("#ketemu .awal").forEach(function (n) { n.style.top = H * 0.1 + "px"; }); $("#ketemu .hari").style.top = H * 0.1 + "px"; $("#ketemu .kisah").style.top = H * 0.07 + "px";
-    var bk = $("#ketemu .bingkai"), sw = Math.min(W * 0.84, H * 0.5), s = sw * 0.75; bk.style.width = sw + "px"; bk.style.height = s + "px"; bk.style.marginLeft = -sw / 2 + "px"; bk.firstChild.style.height = "100%";
+    var bk = $("#ketemu .bingkai"), sw = Math.min(W * 0.84, H * 0.43), s = sw * 0.75; bk.style.width = sw + "px"; bk.style.height = s + "px"; bk.style.marginLeft = -sw / 2 + "px"; bk.firstChild.style.height = "100%";
     var r = Math.min(W * 0.62, H * 0.355); $("#dekat").style.setProperty("--b", r + "px");
     $$("#dekat .bulan").forEach(function (n) { n.style.top = H * 0.035 + "px"; }); $$("#dekat .ket").forEach(function (n) { n.style.top = H * 0.035 + Math.min(W * 0.125, 58) + r * 1.08 + 26 + "px"; });
     $("#nginep").style.setProperty("--r", Math.min(W * 0.52, H * 0.29) + "px");
@@ -156,7 +156,7 @@
     }),
 
     S("dekat", function (p, c) {
-      var mon = c.m || (c.m = c.a(".bulan")), brd = c.b || (c.b = c.a(".roti")), txt = c.x || (c.x = c.a(".ket")), oven = c.o || (c.o = c.q(".pemanggang")), q = p * nM, R = Math.min(W * 0.62, H * 0.355), topY = H * 0.035 + Math.min(W * 0.125, 58) + 10, hide = H - oven.offsetHeight + 34, sq = 0, lever = 0, mm = "senang";
+      var mon = c.m || (c.m = c.a(".bulan")), brd = c.b || (c.b = c.a(".roti")), txt = c.x || (c.x = c.a(".ket")), oven = c.o || (c.o = c.q(".pemanggang")), q = p * (nM + 0.7) - 0.7, R = Math.min(W * 0.62, H * 0.355), topY = H * 0.035 + Math.min(W * 0.125, 58) + 10, hide = H - oven.offsetHeight + 34, sq = 0, lever = 0, mm = "senang";
       mon.forEach(function (m, i) {
         var u = q - i, load = sg(u, 0, 0.12);
         if (u >= 0 && u < 1.001) { lever = u < 0.14 ? load : 1 - sg(u, 0.14, 0.17); sq = u < 0.14 ? load * 0.1 + Math.sin(u * 210) * 0.006 : -Math.sin(sg(u, 0.14, 0.3) * Math.PI * 2) * 0.09; mm = u > 0.14 && u < 0.8 ? "riang" : "senang"; }
@@ -168,7 +168,7 @@
         T(r, (two ? sd * mix(0.13, 0.375, pop) * R : 0) + off * sd * W * 0.55, mix(hide, topY + (two ? (k ? 0.27 : 0.02) * R : 0), b) - off * H * 0.75, mix(0, sd * (two ? 4 : 3), pop) + (pop > 0 && pop < 1 ? Math.sin(pop * Math.PI) * sd * -12 : 0) + off * sd * 40); O(r, u > 0 && off < 1 ? 1 : 0);
         var g = r._g || (r._g = $$(".tumpuk img", r)); if (g.length) { var n = Math.min(g.length - 1, Math.floor(sg(u, 0.24, 0.86) * g.length)); g.forEach(function (x, y) { x.style.visibility = y === n && u > 0 && off < 1 ? "visible" : "hidden"; }); }
       });
-      var bz = sg(q, 0.03, 0.13); T(c.q(".buka"), 0, -bz * 40); O(c.q(".buka"), 1 - bz);
+      var bz = sg(q, -0.12, 0.04); T(c.q(".buka"), 0, -bz * 40); O(c.q(".buka"), 1 - bz);
       T(oven, 0, 0, 0, 1 + sq, 1 - sq); c.q(".tuas").setAttribute("transform", "translate(0 " + lever * 52 + ")"); mood(c.q(".pemanggang .muka"), mm);
     }),
 
@@ -278,7 +278,7 @@
   }
 
   /* ---------- the door: everything personal stays encrypted until the right words are typed ---------- */
-  var berkas = fetch("isi.enc?v=6").then(function (r) { if (!r.ok) throw new Error("muat"); return r.arrayBuffer(); }); berkas.catch(function () {});
+  var berkas = fetch("isi.enc?v=7").then(function (r) { if (!r.ok) throw new Error("muat"); return r.arrayBuffer(); }); berkas.catch(function () {});
   function buka(sandi) {
     var teks = new TextEncoder().encode(sandi.trim().toLowerCase()), f;
     return berkas.then(function (b) { f = new Uint8Array(b); return crypto.subtle.importKey("raw", teks, "PBKDF2", false, ["deriveKey"]); })
@@ -292,7 +292,7 @@
       });
   }
   app.innerHTML = '<section class="gerbang"><div class="antre">' + kopi() + '<svg class="gembok" viewBox="0 0 74 92"><path class="sengkang" d="M20 40V22Q20 5 37 5T54 22V40" fill="none" stroke="' + K + '" stroke-width="13" stroke-linecap="round"/><path class="sengkang" d="M20 40V22Q20 5 37 5T54 22V40" fill="none" stroke="#e3c19a" stroke-width="5" stroke-linecap="round"/><g transform="translate(0 27)"><path d="' + HATI + '" fill="#c6663f" stroke="' + K + '" stroke-width="4" stroke-linejoin="round"/><path d="M37 24a6 6 0 0 1 3 11l2 10H32l2-10a6 6 0 0 1 3-11Z" fill="' + K + '"/></g></svg>' + susu() +
-    '</div><h1 class="gede">Ini cuma buat kamu</h1><form><label for="sandi">Kata sandinya apa?</label><input id="sandi" type="text" autocapitalize="none" autocorrect="off" autocomplete="off" spellcheck="false" enterkeyhint="go" required><button type="submit" class="gede">Buka</button><p role="status"></p></form></section>';
+    '</div><h1 class="gede">Hai biii</h1><form><label for="sandi">Coba tebak passnya apa, cluenya IG</label><input id="sandi" type="text" autocapitalize="none" autocorrect="off" autocomplete="off" spellcheck="false" enterkeyhint="go" required><button type="submit" class="gede">Buka</button><p role="status"></p></form></section>';
   var gb = $(".gerbang"), inp = $("#sandi"), tb = $("button", gb), info = $("[role=status]", gb), sibuk = false;
   function muka(m) { $$(".ch", gb).forEach(function (c) { c.dataset.m = m; }); }
   function coba(sandi, diam) {
