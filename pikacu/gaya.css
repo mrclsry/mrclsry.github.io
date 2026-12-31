@@ -31,7 +31,7 @@ main { position: relative; max-width: 480px; margin: 0 auto; background: var(--k
 .foto { background: var(--susu); overflow: hidden; }
 .foto img { width: 100%; height: 100%; object-fit: cover; }
 .foto span { width: 100%; height: 100%; display: grid; place-items: center; font-weight: 700; color: var(--cokelat); background: linear-gradient(150deg, #fff3df, #e3c19a); text-align: center; padding: 8px; }
-.roti { left: 50%; top: 0; width: var(--r); height: calc(var(--r) * 1.08); margin-left: calc(var(--r) / -2); padding: calc(var(--r) * .055); background: linear-gradient(#a8652f, #8a4e26); border: 4px solid var(--pekat); border-radius: 34% 34% 9% 9% / 27% 27% 9% 9%; will-change: transform; }
+.roti { --r: var(--b); left: 50%; top: 0; width: var(--r); height: calc(var(--r) * 1.08); margin-left: calc(var(--r) / -2); padding: calc(var(--r) * .055); background: linear-gradient(#a8652f, #8a4e26); border: 4px solid var(--pekat); border-radius: 34% 34% 9% 9% / 27% 27% 9% 9%; will-change: transform; }
 .roti .foto { width: 100%; height: 100%; border-radius: 32% 32% 7% 7% / 25% 25% 7% 7%; }
 
 /* 1. ketemu */
@@ -47,7 +47,7 @@ main { position: relative; max-width: 480px; margin: 0 auto; background: var(--k
 .hati { width: 74px; height: 66px; will-change: transform; }
 
 /* 2. toaster */
-.bulan { left: 0; right: 0; text-align: center; font-size: min(17vw, 5rem); color: var(--susu); }
+.bulan { left: 0; right: 0; text-align: center; font-size: min(12.5vw, 3.6rem); color: var(--susu); }
 .pemanggang { left: 50%; bottom: -14px; width: min(74vw, 330px); margin-left: calc(min(74vw, 330px) / -2); transform-origin: 50% 100%; z-index: 2; }
 .ket h3 { font-size: 1.56em; }
 .ket p { margin-top: 7px; }
@@ -94,3 +94,37 @@ main { position: relative; max-width: 480px; margin: 0 auto; background: var(--k
 .tabur { left: 0; top: 0; will-change: transform; }
 .kota + p { margin-top: 8px; }
 .kota.panjang { font-size: min(10vw, 2.9rem); }
+.roti.dua { --r: calc(var(--b) * .76); }
+.tumpuk { position: relative; }
+.tumpuk img { position: absolute; inset: 0; }
+
+/* dimsum */
+.kukus { left: 50%; width: var(--k); margin-left: calc(var(--k) / -2); }
+.kukus svg { width: 100%; height: auto; overflow: visible; }
+.kb { z-index: 1; } .kd { z-index: 3; } .kt { z-index: 4; top: 0; will-change: transform; }
+.saji { z-index: 2; left: 50%; top: 0; width: var(--r); height: var(--r); margin-left: calc(var(--r) / -2); border: 5px solid var(--susu); border-radius: 24px; overflow: hidden; will-change: transform; }
+.saji .foto { width: 100%; height: 100%; }
+.sebut { font-size: 1.6rem; }
+
+/* gerbang */
+.gerbang { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; padding: 28px 28px 48px; text-align: center; overflow: clip; }
+.antre { display: flex; align-items: flex-end; justify-content: center; }
+.antre .ch { flex: none; }
+.gembok { width: 66px; margin: 0 2px 26px; overflow: visible; }
+.sengkang { transition: transform .35s cubic-bezier(.3, 1.6, .5, 1); transform-origin: 54px 40px; }
+.gerbang h1 { font-size: min(11.5vw, 3.3rem); max-width: 9ch; }
+.gerbang form { width: 100%; max-width: 310px; display: grid; gap: 12px; }
+.gerbang label { font-weight: 700; font-size: 1.15rem; }
+.gerbang input { width: 100%; height: 58px; padding: 0 18px; border: 4px solid var(--pekat); border-radius: 20px; background: var(--susu); color: var(--tua); font: 700 1.3rem Gabarito, system-ui, sans-serif; text-align: center; }
+.gerbang button { height: 58px; border: 4px solid var(--pekat); border-radius: 20px; background: var(--cokelat); color: var(--susu); font-size: 1.45rem; cursor: pointer; }
+.gerbang button:active { background: var(--tua); }
+.gerbang :is(input, button):focus-visible { outline: 4px solid var(--karamel); outline-offset: 3px; }
+.gerbang [role=status] { min-height: 1.45em; font-weight: 700; }
+.lolos .sengkang { transform: rotate(38deg); }
+.lolos :is(h1, form) { opacity: 0; transition: opacity .3s .35s; }
+@media (prefers-reduced-motion: no-preference) {
+  .geleng .antre { animation: geleng .45s; }
+  @keyframes geleng { 20%, 60% { transform: translateX(-9px); } 40%, 80% { transform: translateX(9px); } }
+  .lolos .ch { animation: loncat .42s .12s ease-out 2; }
+  @keyframes loncat { 45% { transform: translateY(-30px); } }
+}

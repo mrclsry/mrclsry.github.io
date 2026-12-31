@@ -1,6 +1,6 @@
 (function () {
   "use strict";
-  var D = window.ISI, app = document.getElementById("app"), calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var app = document.getElementById("app"), calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var K = "#2b160b", W = 0, H = 0;
   function $(s, c) { return (c || document).querySelector(s); }
   function $$(s, c) { return [].slice.call((c || document).querySelectorAll(s)); }
@@ -42,25 +42,35 @@
   function bukit(c, h, a, n) { var d = "M0 " + H * 2 + "V" + h, w = 2400; for (var i = 0; i < n; i++) { var x = w / n; d += "q" + x / 2 + " " + (-a - (i * 37 % 5) * 9) + " " + x + " 0"; } return d + "V2000H0Z"; }
   function kata(t) { return e(t).split(/\s+/).map(function (w) { return "<w>" + w + "</w>"; }).join(" "); }
 
+  function mulai(D) {
   var a = D.mulaiJalan.split("-"), start = new Date(+a[0], a[1] - 1, +a[2]), now = new Date();
   var hari = Math.max(0, Math.round((new Date(now.getFullYear(), now.getMonth(), now.getDate()) - start) / 864e5));
-  var nM = D.momen.length, nN = D.nginep.length, nS = D.senang.length, nD = D.sedih.length, nH = D.harapan.length;
-  var semua = D.momen.map(function (m) { return [m.foto, m.bulan]; }).concat(D.nginep.map(function (n) { return [n.foto, n.tempat]; })).slice(0, 8);
+  var nM = D.momen.length, nN = D.nginep.length, nS = D.senang.length, nD = D.sedih.length, nH = D.harapan.length, nF = D.favorit.foto.length;
+  /* one slice of toast per photo; "ganti" keeps one slice whose picture changes while you scroll */
+  function roti(m, i) {
+    var f = [].concat(m.foto), buka = '" data-i="' + i + '" data-k="';
+    if (m.ganti) return '<div class="roti' + buka + '0"><div class="foto tumpuk">' + f.map(function (x) { return '<img src="' + e(x) + '" alt="' + e(m.judul) + '">'; }).join("") + "</div></div>";
+    return f.map(function (x, k) { return '<div class="roti' + (f.length > 1 ? " dua" : "") + buka + k + '">' + foto(x, m.judul) + "</div>"; }).join("");
+  }
   function babak(id, tinggi, css, isi) { return '<section class="babak" id="' + id + '" style="height:' + tinggi + "svh;" + css + '"><div class="panggung">' + isi + "</div></section>"; }
   function balon(list, cls) { return list.map(function (t, i) { return '<div class="balon ' + cls + '" style="left:26px;right:26px;padding:1em .95em;--ekor:' + (i % 2 ? 74 : 26) + '%">' + e(t) + "</div>"; }).join(""); }
 
   app.innerHTML =
-    babak("ketemu", 500, "--bg:#f7ead6", '<div class="tanah" style="--t:17%;--warna:#c68b52"></div><div class="teks judul"><h1 class="gede"><i>Kopi</i><i>&amp;</i><i class="s">Susu</i></h1><p>Cerita ' + e(D.dari) + " dan " + e(D.untuk) + ', 2026</p></div>' +
+    babak("ketemu", 500, "--bg:#f7ead6", '<div class="tanah" style="--t:17%;--warna:#c68b52"></div><div class="teks judul"><h1 class="gede"><i>Kopi</i><i>&amp;</i><i class="s">Susu</i></h1><p>' + e(D.sampul) + '</p></div>' +
       '<div class="teks awal"><h2 class="gede">Awal kita jalan</h2><p style="font-size:1.35rem;font-weight:700;margin-top:10px">' + e(start.toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" })) + '</p></div><div class="teks hari"><h2 class="gede">Sudah</h2><b class="gede">0</b><h2 class="gede">hari bareng</h2></div><div class="teks kisah"><p style="font-size:1.11em;font-weight:700">' + e(D.ceritaMulai) + "</p></div>" +
       '<div class="bingkai">' + foto(D.fotoSampul, "Foto berdua") + "</div>" + kopi() + susu() + '<div class="balon b1">' + e(D.sapaKopi) + '</div><div class="balon b2">' + e(D.sapaSusu) + "</div>" + hati() +
       '<svg class="panah" viewBox="0 0 30 40" fill="none" stroke="#2b160b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4V35M4 24L15 35L26 24"/></svg>') +
 
-    babak("dekat", nM * 118 + 60, "--bg:#c68b52", '<div class="tanah" style="--t:9%;--warna:#7a4a2b"></div><div class="teks buka" style="top:9%"><h2 class="gede jd">Terus kita makin dekat</h2></div>' + D.momen.map(function (m, i) { return '<h3 class="bulan gede">' + e(m.bulan) + '</h3><div class="roti">' + foto(m.foto, "Foto " + (i + 1)) + '</div><div class="teks ket"><h3 class="gede">' + e(m.judul) + "</h3><p>" + e(m.cerita) + "</p></div>"; }).join("") +
+    babak("dekat", nM * 92 + 60, "--bg:#c68b52", '<div class="tanah" style="--t:9%;--warna:#7a4a2b"></div><div class="teks buka" style="top:9%"><h2 class="gede jd">Terus kita makin dekat</h2></div>' + D.momen.map(function (m, i) { return '<h3 class="bulan gede">' + e(m.bulan) + '</h3>' + roti(m, i) + '<div class="teks ket"><h3 class="gede">' + e(m.judul) + "</h3><p>" + e(m.cerita) + "</p></div>"; }).join("") +
       '<div class="pemanggang"><svg viewBox="0 0 300 172" style="overflow:visible"><path d="M40 164v8M260 164v8" stroke="' + K + '" stroke-width="14" stroke-linecap="round"/><g class="tuas"><path d="M286 62h18" stroke="' + K + '" stroke-width="16" stroke-linecap="round"/><path d="M288 62h15" stroke="#c68b52" stroke-width="8" stroke-linecap="round"/></g><path d="M10 164V52Q10 8 56 8H244Q290 8 290 52V164Z" fill="#fffaf0" stroke="' + K + '" stroke-width="4"/><path d="M10 164V134H290V164Z" fill="#7a4a2b" stroke="' + K + '" stroke-width="4"/><path d="M28 60Q28 26 58 25" fill="none" stroke="#ecd6b6" stroke-width="7" stroke-linecap="round"/><g class="muka" data-m="senang" transform="translate(150 78) scale(1.5)">' + wajah(0, 0, K) + "</g></svg></div>") +
 
     babak("nginep", (nN + 1) * 112, "--bg:#f0d6b1", '<svg class="bukit b0" style="width:2400px" preserveAspectRatio="none"></svg><svg class="bukit b1" style="width:2400px" preserveAspectRatio="none"></svg><div class="teks jdl"><h2 class="gede jd">Pernah nginep di mana aja</h2></div>' + D.nginep.map(function (n, i) {
       return '<div class="halte"><div class="di pegas">' + foto(n.foto, "Foto " + n.tempat) + '<svg viewBox="0 0 54 46" fill="none" stroke="' + K + '" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M27 0L46 6L8 15L46 24L8 33L46 42"/></svg></div>' + rumah(i).replace('class="rumah"', 'class="di rumah"') + '</div><div class="teks nm"><h3 class="kota gede' + (n.tempat.length > 12 ? " panjang" : "") + '">' + e(n.tempat) + '</h3><p><b>' + e([n.kota, n.kapan].filter(Boolean).join(", ")) + "</b>" + (n.cerita ? "<br>" + e(n.cerita) : "") + "</p></div>";
     }).join("") + '<div class="tanah" style="--t:112px;--warna:#3b2114"></div><svg class="garis" style="left:0;bottom:30px;width:100%;height:6px"><path d="M-80 3H700" stroke="#f0d6b1" stroke-width="5" stroke-dasharray="34 26"/></svg>' + mobil) +
+
+    babak("dimsum", nF * 125 + 40, "--bg:#8f5430;--fg:#fffaf0", '<div class="tanah" style="--t:9%;--warna:#3b2114"></div><div class="teks" style="top:5%"><h2 class="gede jd">' + e(D.favorit.judul) + '</h2></div><div class="kukus kb"><svg viewBox="0 0 260 190"><ellipse cx="130" cy="98" rx="119" ry="21" fill="#3b2114" stroke="' + K + '" stroke-width="4"/></svg></div>' + D.favorit.foto.map(function (f) { return '<div class="saji">' + foto(f[0], f[1]) + '</div><div class="teks sebut gede">' + e(f[1]) + "</div>"; }).join("") +
+      '<div class="kukus kd"><svg viewBox="0 0 260 190">' + [62, 130, 198].map(function (x, i) { return '<g class="ds" data-m="senang" data-x="' + x + '"><path d="M-34 34Q-40 -2 -17 -13Q-14 -26 -6 -18Q0 -30 6 -18Q14 -26 17 -13Q40 -2 34 34Z" fill="' + ["#fffaf0", "#f7dfb4", "#fffaf0"][i] + '" stroke="' + K + '" stroke-width="4" stroke-linejoin="round"/><g transform="scale(.72)">' + wajah(0, 8, K) + "</g></g>"; }).join("") +
+      '<path d="M10 98Q130 140 250 98V172Q250 187 235 187H25Q10 187 10 172Z" fill="#e3b577" stroke="' + K + '" stroke-width="4" stroke-linejoin="round"/><path d="M12 116Q130 158 248 116M12 164Q130 178 248 164" fill="none" stroke="#a8652f" stroke-width="5"/><path d="M44 128V166M88 138V171M130 141V172M172 138V171M216 128V166" stroke="#c68b52" stroke-width="4" stroke-linecap="round"/></svg></div><div class="kukus kt"><svg viewBox="0 0 260 62"><path d="M118 12Q118 3 130 3T142 12V18H118Z" fill="#a8652f" stroke="' + K + '" stroke-width="4"/><path d="M8 44Q60 14 130 14T252 44V50Q252 58 244 58H16Q8 58 8 50Z" fill="#e3b577" stroke="' + K + '" stroke-width="4" stroke-linejoin="round"/><path d="M30 42Q130 14 230 42M70 53L96 22M190 53L164 22M130 54V18" fill="none" stroke="#a8652f" stroke-width="3.500"/></svg></div>') +
 
     babak("senang", nS * 88 + 70, "--bg:#fffaf0", '<div class="tanah" style="--t:15%;--warna:#e3c19a"></div><div class="teks" style="top:7%"><h2 class="gede jd">Yang bikin senang</h2></div>' + hati("h0") + hati("h1") + hati("h2") + balon(D.senang, "n") + kopi() + susu()) +
 
@@ -72,7 +82,7 @@
       '<div class="gelas ch" data-m="senang"><svg viewBox="0 0 200 190"><defs><clipPath id="gl"><path d="M12 8H188L170 168Q168 184 152 184H48Q32 184 30 168Z"/></clipPath></defs><path d="M12 8H188L170 168Q168 184 152 184H48Q32 184 30 168Z" fill="#fff3df" opacity=".55"/><g clip-path="url(#gl)"><path class="isi" d="M-200 0Q-150 -14 -100 0T0 0T100 0T200 0T300 0T400 0V260H-200Z" fill="#7a4a2b"/></g><path d="M12 8H188L170 168Q168 184 152 184H48Q32 184 30 168Z" fill="none" stroke="' + K + '" stroke-width="5" stroke-linejoin="round"/><path d="M30 30L42 140" stroke="#fffaf0" stroke-width="7" stroke-linecap="round" opacity=".8"/>' + wajah(100, 112, K) + "</svg></div>") +
 
     babak("tahun", 460, "--bg:#c68b52;--fg:#fffaf0", '<div class="lautan"></div><div class="latte"><svg viewBox="0 0 300 280"><g fill="none" stroke="#fff3df" stroke-linejoin="round" stroke-linecap="round"><path class="lh" d="M150 252C40 178 12 122 24 74C40 12 118 8 150 70C182 8 260 12 276 74C288 122 260 178 150 252Z" stroke-width="17"/><path class="lh" d="M150 214C74 160 52 120 60 86C71 46 124 46 150 94C176 46 229 46 240 86C248 120 226 160 150 214Z" stroke-width="15"/><path class="lh" d="M150 176C106 144 92 118 98 98C106 76 134 82 150 116C166 82 194 76 202 98C208 118 194 144 150 176Z" fill="#fff3df" stroke-width="6"/></g></svg></div>' +
-      semua.map(function (f) { return foto(f[0], f[1]).replace('class="foto"', 'class="foto kecil"'); }).join("") + '<svg class="tabur" viewBox="0 0 30 30" width="26"><rect x="3" y="3" width="24" height="24" rx="8" fill="#fffaf0"/><rect x="3" y="3" width="24" height="24" rx="8" fill="none" stroke="#e3c19a" stroke-width="3"/></svg><svg class="tabur" viewBox="0 0 30 30" width="28"><ellipse cx="15" cy="15" rx="9" ry="13" fill="#2b160b"/><path d="M15 3Q9 10 15 15T15 27" fill="none" stroke="#c68b52" stroke-width="2.500"/></svg>'.repeat(9) + '<div class="teks tahun gede"></div><div class="teks ucap"><h2 class="gede">Selamat tahun baru, ' + e(D.untuk) + "</h2><p>" + e(D.penutup) + '</p><p class="gede" style="font-size:1.36em">' + e(D.dari) + "</p></div>" +
+      D.akhir.map(function (f) { return foto(f, "Foto kita").replace('class="foto"', 'class="foto kecil"'); }).join("") + '<svg class="tabur" viewBox="0 0 30 30" width="26"><rect x="3" y="3" width="24" height="24" rx="8" fill="#fffaf0"/><rect x="3" y="3" width="24" height="24" rx="8" fill="none" stroke="#e3c19a" stroke-width="3"/></svg><svg class="tabur" viewBox="0 0 30 30" width="28"><ellipse cx="15" cy="15" rx="9" ry="13" fill="#2b160b"/><path d="M15 3Q9 10 15 15T15 27" fill="none" stroke="#c68b52" stroke-width="2.500"/></svg>'.repeat(9) + '<div class="teks tahun gede"></div><div class="teks ucap"><h2 class="gede">Selamat tahun baru, ' + e(D.untuk) + "</h2><p>" + e(D.penutup) + '</p><p class="gede" style="font-size:1.36em">' + e(D.dari) + "</p></div>" +
       kopi() + susu() + hati());
 
   /* ---------- motion helpers ---------- */
@@ -98,9 +108,9 @@
     W = app.clientWidth; H = $(".panggung").clientHeight;
     $("#ketemu .judul").style.top = H * 0.09 + "px";
     $$("#ketemu .awal").forEach(function (n) { n.style.top = H * 0.1 + "px"; }); $("#ketemu .hari").style.top = H * 0.1 + "px"; $("#ketemu .kisah").style.top = H * 0.07 + "px";
-    var bk = $("#ketemu .bingkai"), s = Math.min(W * 0.62, H * 0.37); bk.style.width = bk.style.height = s + "px"; bk.style.marginLeft = -s / 2 + "px"; bk.firstChild.style.height = "100%";
-    var r = Math.min(W * 0.62, H * 0.355); $("#dekat").style.setProperty("--r", r + "px");
-    $$("#dekat .bulan").forEach(function (n) { n.style.top = H * 0.035 + "px"; }); $$("#dekat .ket").forEach(function (n) { n.style.top = H * 0.035 + Math.min(W * 0.17, 80) + r * 1.08 + 24 + "px"; });
+    var bk = $("#ketemu .bingkai"), sw = Math.min(W * 0.84, H * 0.5), s = sw * 0.75; bk.style.width = sw + "px"; bk.style.height = s + "px"; bk.style.marginLeft = -sw / 2 + "px"; bk.firstChild.style.height = "100%";
+    var r = Math.min(W * 0.62, H * 0.355); $("#dekat").style.setProperty("--b", r + "px");
+    $$("#dekat .bulan").forEach(function (n) { n.style.top = H * 0.035 + "px"; }); $$("#dekat .ket").forEach(function (n) { n.style.top = H * 0.035 + Math.min(W * 0.125, 58) + r * 1.08 + 26 + "px"; });
     $("#nginep").style.setProperty("--r", Math.min(W * 0.52, H * 0.29) + "px");
     $$("#nginep .nm, #nginep .jdl").forEach(function (n) { n.style.top = H * 0.05 + "px"; });
     $$("#nginep .rumah").forEach(function (n) { n.style.bottom = "106px"; }); $$("#nginep .pegas").forEach(function (n) { n.style.bottom = "196px"; n.style.marginLeft = -Math.min(W * 0.52, H * 0.29) / 2 + "px"; });
@@ -109,6 +119,9 @@
     $$("#senang .ch, #sedih .ch, #ketemu .ch").forEach(function (n) { n._g = 0; });
     $("#harapan .gelas").style.bottom = H * 0.09 - 8 + "px"; $$("#harapan .gula").forEach(function (n) { n.style.top = H * 0.27 + "px"; });
     $("#tahun .latte").style.top = H * 0.14 + "px"; $("#tahun .tahun").style.top = H * 0.09 + "px"; $("#tahun .ucap").style.top = H * 0.09 + Math.min(W * 0.38, 176) + 14 + "px";
+    var ds = $("#dimsum"), bw = Math.min(W * 0.66, H * 0.36), rs1 = Math.min(W * 0.62, H * 0.345), jd = $(".jd", ds), py = H * 0.05 + jd.offsetHeight + bw * 0.24 + 4;
+    ds.style.setProperty("--k", bw + "px"); ds.style.setProperty("--r", rs1 + "px"); ds._bw = bw; ds._r = rs1; ds._py = py; ds._rim = H * 0.93 - bw * (190 - 98) / 260;
+    $$(".kb, .kd", ds).forEach(function (n) { n.style.bottom = H * 0.07 + "px"; }); $$(".sebut", ds).forEach(function (n) { n.style.top = py + rs1 + 12 + "px"; });
     var rn = Math.min(W * 0.52, H * 0.29), jb = function (id) { var h = $(id + " .jd"); return h.parentNode.offsetTop + h.offsetHeight; };
     muat("#ketemu .kisah", 17.6, H * 0.93 - gnd(0.17) - 178 - s - 16);
     muat("#dekat .ket", 17.6, H - $("#dekat .pemanggang").offsetHeight - $("#dekat .ket").offsetTop - 2);
@@ -143,16 +156,33 @@
     }),
 
     S("dekat", function (p, c) {
-      var mon = c.m || (c.m = c.a(".bulan")), brd = c.b || (c.b = c.a(".roti")), txt = c.x || (c.x = c.a(".ket")), oven = c.o || (c.o = c.q(".pemanggang")), q = p * nM, bh = brd[0].offsetHeight, topY = H * 0.035 + Math.min(W * 0.17, 80) + 8, hide = H - oven.offsetHeight + 34, sq = 0, lever = 0, mm = "senang";
-      brd.forEach(function (r, i) {
-        var u = q - i, last = i === nM - 1, load = sg(u, 0, 0.12), pop = sg(u, 0.14, 0.36), off = last ? 0 : sg(u, 0.84, 1), sd = i % 2 ? 1 : -1;
-        if (u >= 0 && u < 1.001) { lever = u < 0.14 ? load : 1 - sg(u, 0.14, 0.17); sq = u < 0.14 ? load * 0.1 + Math.sin(u * 210) * 0.006 : -Math.sin(sg(u, 0.14, 0.3) * Math.PI * 2) * 0.09; mm = pop > 0 && u < 0.8 ? "riang" : "senang"; }
-        T(r, off * sd * W * 0.55, mix(hide, topY, back(pop)) - off * H * 0.75, mix(0, sd * 3, pop) + (pop > 0 && pop < 1 ? Math.sin(pop * Math.PI) * sd * -12 : 0) + off * sd * 40); O(r, u > 0 && off < 1 ? 1 : 0);
-        var a1 = back(sg(u, 0.24, 0.38)), z = last ? 0 : sg(u, 0.82, 0.9); T(mon[i], 0, -z * 30, 0, Math.max(0, a1)); O(mon[i], (a1 > 0.02 ? 1 : 0) * (1 - z));
+      var mon = c.m || (c.m = c.a(".bulan")), brd = c.b || (c.b = c.a(".roti")), txt = c.x || (c.x = c.a(".ket")), oven = c.o || (c.o = c.q(".pemanggang")), q = p * nM, R = Math.min(W * 0.62, H * 0.355), topY = H * 0.035 + Math.min(W * 0.125, 58) + 10, hide = H - oven.offsetHeight + 34, sq = 0, lever = 0, mm = "senang";
+      mon.forEach(function (m, i) {
+        var u = q - i, load = sg(u, 0, 0.12);
+        if (u >= 0 && u < 1.001) { lever = u < 0.14 ? load : 1 - sg(u, 0.14, 0.17); sq = u < 0.14 ? load * 0.1 + Math.sin(u * 210) * 0.006 : -Math.sin(sg(u, 0.14, 0.3) * Math.PI * 2) * 0.09; mm = u > 0.14 && u < 0.8 ? "riang" : "senang"; }
+        var a1 = back(sg(u, 0.24, 0.38)), z = i === nM - 1 ? 0 : sg(u, 0.84, 0.92); T(m, 0, -z * 30, 0, Math.max(0, a1)); O(m, (a1 > 0.02 ? 1 : 0) * (1 - z));
         var a2 = out(sg(u, 0.3, 0.44)); T(txt[i], 0, (1 - a2) * 30, 0); O(txt[i], a2 * (1 - z));
+      });
+      brd.forEach(function (r) {
+        var i = +r.dataset.i, k = +r.dataset.k, two = r.classList.contains("dua"), u = q - i, pop = sg(u, 0.14 + k * 0.05, 0.36 + k * 0.05), off = i === nM - 1 ? 0 : sg(u, 0.86, 1), sd = two ? (k ? 1 : -1) : i % 2 ? 1 : -1, b = back(pop);
+        T(r, (two ? sd * mix(0.13, 0.375, pop) * R : 0) + off * sd * W * 0.55, mix(hide, topY + (two ? (k ? 0.27 : 0.02) * R : 0), b) - off * H * 0.75, mix(0, sd * (two ? 4 : 3), pop) + (pop > 0 && pop < 1 ? Math.sin(pop * Math.PI) * sd * -12 : 0) + off * sd * 40); O(r, u > 0 && off < 1 ? 1 : 0);
+        var g = r._g || (r._g = $$(".tumpuk img", r)); if (g.length) { var n = Math.min(g.length - 1, Math.floor(sg(u, 0.24, 0.86) * g.length)); g.forEach(function (x, y) { x.style.visibility = y === n && u > 0 && off < 1 ? "visible" : "hidden"; }); }
       });
       var bz = sg(q, 0.03, 0.13); T(c.q(".buka"), 0, -bz * 40); O(c.q(".buka"), 1 - bz);
       T(oven, 0, 0, 0, 1 + sq, 1 - sq); c.q(".tuas").setAttribute("transform", "translate(0 " + lever * 52 + ")"); mood(c.q(".pemanggang .muka"), mm);
+    }),
+
+    /* the photo rises out of the steamer wearing the lid as a hat */
+    S("dimsum", function (p, c) {
+      var d = c.el, q = p * nF, A = c.n || (c.n = c.a(".saji")), X = c.x || (c.x = c.a(".sebut")), up = 0, wob = 0, r = d._r, lh = d._bw * 62 / 260;
+      A.forEach(function (n, i) {
+        var u = q - i, v = sg(u, 0.12, 0.36), dn = i === nF - 1 ? 0 : sg(u, 0.84, 0.98), b = back(v) * (1 - io(dn)), on = v > 0 && dn < 1;
+        if (on) { up = b; wob = Math.sin(u * 26) * 5 * (1 - sg(u, 0.3, 0.6)); }
+        T(n, 0, mix(d._rim - r * 0.35, d._py, b), wob * 0.6, mix(0.3, 1, Math.min(1.04, b))); O(n, on ? 1 : 0);
+        var o = sg(u, 0.34, 0.46) * (1 - sg(dn, 0, 0.4)); T(X[i], 0, (1 - out(o)) * 22, 0); O(X[i], o);
+      });
+      T(c.q(".kt"), 0, mix(d._rim - lh * 0.82, d._py - lh + 6, up), wob);
+      c.a(".ds").forEach(function (g, i) { var h = Math.min(1, Math.max(0, up)); g.setAttribute("transform", "translate(" + g.dataset.x + " " + (mix(112, 74, h) - Math.abs(Math.sin(q * 12 + i * 1.1)) * 11 * h) + ")"); mood(g, h > 0.5 ? "riang" : "senang"); });
     }),
 
     S("nginep", function (p, c, t) {
@@ -218,7 +248,7 @@
       c.a(".lh").forEach(function (l, i) { var L = l._l || (l._l = l.getTotalLength()), v = io(sg(p, 0.16 + i * 0.05, 0.3 + i * 0.05)); l.style.strokeDasharray = L; l.style.strokeDashoffset = L * (1 - v); l.style.strokeOpacity = v > 0 ? 1 : 0; if (i === 2) l.style.fillOpacity = sg(p, 0.36, 0.4); });
       var go = io(sg(p, 0.66, 0.76)), la = c.q(".latte"); T(la, 0, 0, 0, 1 + go * 0.5); O(la, 1 - go);
       /* every photo of the year jumps out of the cup and sits round the heart */
-      var A = c.n || (c.n = c.a(".kecil")), rx = Math.min(W / 2 - 52, 178), ry = Math.min(H * 0.33, 250);
+      var A = c.n || (c.n = c.a(".kecil")), rx = Math.min(W / 2 - 52, 178), ry = Math.min(H * 0.285, 250);
       A.forEach(function (f, i) { var v = sg(p, 0.38 + i * 0.022, 0.48 + i * 0.022), b = back(v), an = -Math.PI / 2 + (i + 0.5) / A.length * Math.PI * 2, dr = sg(p, 0.64 + i * 0.008, 0.76 + i * 0.008); f.style.position = "absolute"; T(f, Math.cos(an) * rx * b, cy + Math.sin(an) * ry * b + H * 0.05 * b + dr * dr * H * 1.2, (i % 2 ? 7 : -7) * b + (1 - v) * 200 + dr * 90, Math.max(0.01, b)); O(f, v > 0 && dr < 1 ? 1 : 0); });
       var yr = c.q(".tahun"), n = sg(p, 0.76, 0.86), tx = n > 0.45 ? "2027" : "2026", sp = Math.abs(Math.cos(n * Math.PI)); if (yr.textContent !== tx) yr.textContent = tx; var a1 = back(sg(p, 0.7, 0.77)); T(yr, 0, 0, 0, Math.max(0, a1) * (n > 0 && n < 1 ? 1.06 : 1), Math.max(0, a1) * Math.max(0.05, sp)); O(yr, a1 > 0.02 ? 1 : 0);
       var u = c.q(".ucap"), o = out(sg(p, 0.86, 0.94)); T(u, 0, (1 - o) * 30); O(u, o);
@@ -245,4 +275,39 @@
   addEventListener("scroll", wake, { passive: true });
   var lw = 0, lh = 0; function rs() { var w = app.clientWidth, h = $(".panggung").clientHeight; if (w !== lw || h !== lh) { lw = w; lh = h; reset(); } } addEventListener("resize", rs); rs();
   addEventListener("load", reset); if (document.fonts) document.fonts.ready.then(reset);
+  }
+
+  /* ---------- the door: everything personal stays encrypted until the right words are typed ---------- */
+  var berkas = fetch("isi.enc?v=5").then(function (r) { if (!r.ok) throw new Error("muat"); return r.arrayBuffer(); }); berkas.catch(function () {});
+  function buka(sandi) {
+    var teks = new TextEncoder().encode(sandi.trim().toLowerCase()), f;
+    return berkas.then(function (b) { f = new Uint8Array(b); return crypto.subtle.importKey("raw", teks, "PBKDF2", false, ["deriveKey"]); })
+      .then(function (k) { return crypto.subtle.deriveKey({ name: "PBKDF2", hash: "SHA-256", salt: f.slice(0, 16), iterations: 1000000 }, k, { name: "AES-GCM", length: 256 }, false, ["decrypt"]); })
+      .then(function (k) { return crypto.subtle.decrypt({ name: "AES-GCM", iv: f.slice(16, 28) }, k, f.slice(28)).catch(function () { throw new Error("salah"); }); })
+      .then(function (p) {
+        var n = new DataView(p).getUint32(0), h = JSON.parse(new TextDecoder().decode(new Uint8Array(p, 4, n))), url = {}, siap = [];
+        Object.keys(h.foto).forEach(function (x) { url[x] = URL.createObjectURL(new Blob([new Uint8Array(p, 4 + n + h.foto[x][0], h.foto[x][1])], { type: "image/webp" })); var im = new Image(); im.src = url[x]; siap.push(im.decode().catch(function () {})); });
+        var isi = JSON.parse(JSON.stringify(h.isi), function (_, v) { return typeof v === "string" && url[v] || v; });
+        return Promise.all(siap).then(function () { return isi; });
+      });
+  }
+  app.innerHTML = '<section class="gerbang"><div class="antre">' + kopi() + '<svg class="gembok" viewBox="0 0 74 92"><path class="sengkang" d="M20 40V22Q20 5 37 5T54 22V40" fill="none" stroke="' + K + '" stroke-width="13" stroke-linecap="round"/><path class="sengkang" d="M20 40V22Q20 5 37 5T54 22V40" fill="none" stroke="#e3c19a" stroke-width="5" stroke-linecap="round"/><g transform="translate(0 27)"><path d="' + HATI + '" fill="#c6663f" stroke="' + K + '" stroke-width="4" stroke-linejoin="round"/><path d="M37 24a6 6 0 0 1 3 11l2 10H32l2-10a6 6 0 0 1 3-11Z" fill="' + K + '"/></g></svg>' + susu() +
+    '</div><h1 class="gede">Ini cuma buat kamu</h1><form><label for="sandi">Kata sandinya apa?</label><input id="sandi" type="text" autocapitalize="none" autocorrect="off" autocomplete="off" spellcheck="false" enterkeyhint="go" required><button type="submit" class="gede">Buka</button><p role="status"></p></form></section>';
+  var gb = $(".gerbang"), inp = $("#sandi"), tb = $("button", gb), info = $("[role=status]", gb), sibuk = false;
+  function muka(m) { $$(".ch", gb).forEach(function (c) { c.dataset.m = m; }); }
+  function coba(sandi, diam) {
+    if (sibuk) return; sibuk = true; tb.textContent = "Sebentar"; info.textContent = "";
+    buka(sandi).then(function (isi) {
+      try { sessionStorage.setItem("pikacu", sandi); } catch (x) {}
+      inp.blur(); muka("riang"); gb.classList.add("lolos");
+      setTimeout(function () { if (!diam) scrollTo(0, 0); mulai(isi); }, diam || calm ? 0 : 950);
+    }, function (x) {
+      sibuk = false; tb.textContent = "Buka"; if (diam) return; muka("sedih");
+      info.textContent = x.message === "salah" ? "Bukan itu. Coba lagi, ya." : "Belum bisa dimuat. Cek internetnya, lalu muat ulang halamannya.";
+      gb.classList.remove("geleng"); void gb.offsetWidth; gb.classList.add("geleng"); inp.select();
+    });
+  }
+  $("form", gb).addEventListener("submit", function (ev) { ev.preventDefault(); if (inp.value.trim()) coba(inp.value); });
+  inp.addEventListener("input", function () { muka("senang"); info.textContent = ""; });
+  try { var ingat = sessionStorage.getItem("pikacu"); if (ingat) coba(ingat, true); } catch (x) {}
 })();
