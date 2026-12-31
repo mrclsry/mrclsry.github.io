@@ -5,7 +5,7 @@
 
   /* semantic colour: named by job, not by look */
   --latar: var(--c-krem);      /* page surface */
-  --kartu: var(--c-susu);      /* raised surface: dock, bubbles, chips, input */
+  --kartu: var(--c-susu);      /* raised surface: bubbles, chips, input */
   --teks: var(--c-tua);        /* main reading colour */
   --teks-2: #6b412a;           /* secondary reading colour */
   --aksi: var(--c-cokelat);    /* things you press */
@@ -23,7 +23,6 @@
   --t-kecil: max(14px, .83rem); --t-isi: 1rem; --t-pengantar: 1.25rem; --t-judul: 1.56rem; --t-bab: 2.44rem;
 
   /* touch and motion */
-  --sentuh: 48px; --dok: 64px;
   --cepat: .14s; --sedang: .32s; --kenyal: cubic-bezier(.3, 1.7, .5, 1);
   --r1: 16px; --r2: 24px; --r3: 32px;
 }
@@ -81,6 +80,7 @@ main { position: relative; max-width: 480px; margin: 0 auto; background: var(--l
 .sampul h1 i { font-style: normal; display: block; }
 .sampul h1 .s { color: var(--kartu); -webkit-text-stroke: 10px var(--garis); paint-order: stroke fill; }
 .sampul p { margin-top: var(--s6); }
+.panah { left: 50%; bottom: var(--s4); width: 28px; margin-left: -14px; }
 .hari, .awal { top: 10%; }
 .hari b { display: block; font-size: min(44vw, 13rem, 21svh); line-height: .94; }
 .awal p { margin-top: var(--s3); }
@@ -116,7 +116,7 @@ main { position: relative; max-width: 480px; margin: 0 auto; background: var(--l
 .tumpah { left: 0; right: 0; top: 0; width: 100%; height: 130%; overflow: visible; }
 .hujan { left: 0; top: 0; width: 4px; height: 24px; border-radius: 2px; background: #a97650; will-change: transform; }
 
-.surat { padding: var(--s8) var(--s5) calc(var(--dok) + var(--s7)); }
+.surat { padding: var(--s8) var(--s5) var(--s6); }
 .surat p { margin-top: var(--s6); font-size: var(--t-judul); line-height: 1.34; font-weight: 700; }
 .surat w { transition: color .25s; color: #d9bd98; }
 .surat w.y { color: var(--teks); }
@@ -136,33 +136,10 @@ main { position: relative; max-width: 480px; margin: 0 auto; background: var(--l
 .ucap p { margin-top: var(--s3); }
 .tabur { left: 0; top: 0; will-change: transform; pointer-events: none; }
 
-/* ============ THUMB ZONE: everything you can press lives down here ============ */
-.dok { position: fixed; z-index: 20; left: 50%; bottom: calc(var(--s3) + env(safe-area-inset-bottom)); width: min(calc(100vw - var(--s6)), 448px); height: var(--dok); padding: var(--s2); display: flex; align-items: center; gap: var(--s2); background: var(--kartu); color: var(--c-tua); border-radius: var(--r3); box-shadow: 0 var(--s2) var(--s6) rgb(43 22 11 / .3), 0 0 0 1px rgb(43 22 11 / .08); transform: translate(-50%, 0); transition: transform .5s var(--kenyal); }
-.dok.sembunyi { transform: translate(-50%, 180%); visibility: hidden; }
-.dok button { flex: none; height: var(--sentuh); border: 0; border-radius: var(--r2); background: none; padding: 0; cursor: pointer; display: grid; place-items: center; transition: transform var(--cepat), background-color var(--cepat); }
-.dok button:active { transform: scale(.9); }
-.dok svg { width: 26px; height: 26px; }
-.dok .bagian { flex: 1; min-width: 0; padding: 0 var(--s3); align-content: center; justify-items: stretch; gap: 7px; text-align: left; font-weight: 700; line-height: 1.1; }
-.dok .bagian:active { transform: scale(.97); background: var(--c-krem); }
-.dok .nama { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.dok .ruas { display: flex; gap: 3px; }
-.dok .ruas i { flex: 1; height: 5px; border-radius: 3px; overflow: hidden; background: #e3cba9; }
-.dok .ruas i::after { content: ""; display: block; height: 100%; border-radius: 3px; background: var(--aksi); transform: translateX(calc(var(--n, 0) * 100% - 100%)); }
-.dok .suka { width: var(--sentuh); color: var(--cinta); }
-.dok .suka:active { background: #fbe3d6; }
-.dok .lanjut { width: 64px; background: var(--aksi); color: var(--di-aksi); }
-.dok .lanjut:active { background: var(--aksi-tekan); }
-.dok .lanjut svg { transition: transform var(--sedang) var(--kenyal); }
-.dok .lanjut.ulang svg { transform: rotate(180deg); }
+/* hearts that fly from a tap */
 .terbang { position: fixed; z-index: 30; left: 0; top: 0; width: 44px; height: 40px; margin: -20px 0 0 -22px; pointer-events: none; }
-:is(.dok, .daftar, .gerbang) :is(button, input):focus-visible { outline: 3px solid var(--cinta); outline-offset: 3px; }
+.gerbang :is(button, input):focus-visible { outline: 3px solid var(--cinta); outline-offset: 3px; }
 
-.daftar { width: min(100vw, 480px); max-width: none; max-height: 86vh; max-height: 86svh; margin: auto auto 0; padding: var(--s5) var(--s4) calc(var(--s4) + env(safe-area-inset-bottom)); border: 0; border-radius: var(--r3) var(--r3) 0 0; background: var(--kartu); color: var(--c-tua); overscroll-behavior: contain; }
-.daftar::backdrop { background: rgb(43 22 11 / .55); }
-.daftar h2 { font-size: var(--t-judul); padding: 0 var(--s3) var(--s3); }
-.daftar button { width: 100%; height: var(--sentuh); padding: 0 var(--s3); border: 0; border-radius: var(--r1); background: none; text-align: left; font-weight: 700; cursor: pointer; transition: transform var(--cepat); }
-.daftar button:active { background: var(--c-krem); transform: scale(.98); }
-.daftar button[aria-current] { background: var(--aksi); color: var(--di-aksi); }
 
 /* ============ DOOR ============ */
 .gerbang { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; padding: var(--s6) var(--s5) calc(var(--s5) + env(safe-area-inset-bottom)); overflow: clip; }
@@ -188,7 +165,5 @@ main { position: relative; max-width: 480px; margin: 0 auto; background: var(--l
   @keyframes geleng { 20%, 60% { transform: translateX(-9px); } 40%, 80% { transform: translateX(9px); } }
   .lolos .ch { animation: loncat .42s .12s ease-out 2; }
   @keyframes loncat { 45% { transform: translateY(-34px); } }
-  .dok .lanjut.ajak svg { animation: ajak 1.1s ease-in-out infinite; }
-  @keyframes ajak { 50% { transform: translateY(5px); } }
 }
-@media (prefers-reduced-motion: reduce) { .dok, .dok *, .gerbang * { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .gerbang * { transition: none; } }

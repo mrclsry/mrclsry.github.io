@@ -28,6 +28,7 @@
   }
   var HATI = "M37 62C10 44 3 30 6 18C10 3 29 2 37 17C45 2 64 3 68 18C71 30 64 44 37 62Z";
   function hati(cls) { return '<svg class="hati ' + (cls || "") + '" viewBox="0 0 74 66"><path d="' + HATI + '" fill="#c6663f" stroke="' + K + '" stroke-width="4" stroke-linejoin="round"/><path d="M17 20Q18 13 25 12" fill="none" stroke="#fff3df" stroke-width="4" stroke-linecap="round"/></svg>'; }
+  function biru(cls) { return hati(cls).replace("#c6663f", "#4b8fd6"); }
   function rumah(i) {
     var c = ["#fffaf0", "#c68b52", "#e3c19a"][i % 3], a = ["#7a4a2b", "#3b2114", "#8f5430"][i % 3];
     return '<div class="rumah"><svg viewBox="0 0 210 150"><rect x="24" y="58" width="162" height="92" fill="' + c + '" stroke="' + K + '" stroke-width="4"/><path d="M84 150V108Q84 92 105 92Q126 92 126 108V150Z" fill="' + a + '" stroke="' + K + '" stroke-width="4"/><circle cx="118" cy="124" r="3" fill="#fffaf0"/>' +
@@ -56,11 +57,11 @@
   var tanah = '<div class="tanah"></div>';
 
   app.innerHTML =
-    babak("ketemu", "terang", 440, tanah + '<div class="teks tengah sampul"><h1 class="gede"><i>' + e(D.judul[0]) + '</i><i class="s">' + e(D.judul[1]) + '</i></h1><p class="pengantar lembut">' + e(D.sampul) + '</p></div>' +
+    babak("ketemu", "terang", 440, tanah + '<div class="teks tengah sampul"><h1 class="gede"><i>' + e(D.judul[0]) + '</i><i class="s">' + e(D.judul[1]) + '</i></h1><p class="pengantar lembut">' + e(D.sampul) + '</p></div><svg class="panah" viewBox="0 0 30 40" fill="none" stroke="#2b160b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4V35M4 24L15 35L26 24"/></svg>' +
       '<div class="teks tengah awal"><h2 class="gede bab">Awal kita jalan</h2><p class="pengantar lembut">' + e(tgl) + '</p></div><div class="teks tengah hari"><h2 class="gede" style="font-size:var(--t-judul)">Sudah</h2><b class="gede">0</b><h2 class="gede" style="font-size:var(--t-judul)">hari bareng</h2></div><div class="teks kisah"><p>' + tx(D.ceritaMulai) + "</p></div>" +
       '<div class="bingkai">' + foto(D.fotoSampul, "Pertama kali jalan") + '</div><div class="label lk">' + e(tgl) + "</div>" + kopi() + susu() + '<div class="balon kc b1">' + e(D.sapaKopi) + '</div><div class="balon kc b2">' + e(D.sapaSusu) + "</div>" + hati()) +
 
-    babak("dekat", "hangat", (tot + 1) * 100, '<div class="teks atas buka"><h2 class="gede bab">Terus kita makin dekat</h2><p class="pengantar">' + tx(D.ceritaDekat) + "</p></div>" + D.momen.map(function (m, i) {
+    babak("dekat", "hangat", (tot + 1) * 100, '<div class="teks atas buka"><h2 class="gede bab">Terus kita makin deket</h2><p class="pengantar">' + tx(D.ceritaDekat) + "</p></div>" + D.momen.map(function (m, i) {
       return m.f.map(function (x, k) { return '<div class="roti" data-i="' + i + '" data-k="' + k + '" style="z-index:' + (k ? 0 : 1) + '">' + foto(x, m.judul) + "</div>"; }).reverse().join("") + '<div class="label">' + e(m.bulan) + '</div><div class="teks ket"><h3 class="gede">' + tx(m.judul) + "</h3><p>" + tx(m.cerita) + "</p></div>";
     }).join("") + '<div class="pemanggang"><svg viewBox="0 0 300 172" style="overflow:visible"><path d="M40 164v8M260 164v8" stroke="' + K + '" stroke-width="14" stroke-linecap="round"/><g class="tuas"><path d="M286 62h18" stroke="' + K + '" stroke-width="16" stroke-linecap="round"/><path d="M288 62h15" stroke="#c68b52" stroke-width="8" stroke-linecap="round"/></g><path d="M10 164V52Q10 8 56 8H244Q290 8 290 52V164Z" fill="#fffaf0" stroke="' + K + '" stroke-width="4"/><path d="M10 164V134H290V164Z" fill="#7a4a2b" stroke="' + K + '" stroke-width="4"/><path d="M28 60Q28 26 58 25" fill="none" stroke="#ecd6b6" stroke-width="7" stroke-linecap="round"/><g class="muka" data-m="senang" transform="translate(150 78) scale(1.5)">' + wajah(0, 0, K) + '</g></svg></div><div class="tanah meja"></div>') +
 
@@ -71,16 +72,16 @@
     babak("dimsum", "pekat", nF * 125 + 40, tanah + '<div class="teks atas"><h2 class="gede bab">' + e(D.favorit.judul) + '</h2></div><div class="kukus kb"><svg viewBox="0 0 260 190"><ellipse cx="130" cy="98" rx="119" ry="21" fill="#3b2114" stroke="' + K + '" stroke-width="4"/></svg></div>' + D.favorit.foto.map(function (f) { return '<div class="saji">' + foto(f[0], f[1]) + '</div><div class="label sebut" style="background:var(--kartu);color:var(--c-tua)">' + e(f[1]) + "</div>"; }).join("") + '<div class="kukus kd"><svg viewBox="0 0 260 190">' + [62, 130, 198].map(function (x, i) { return '<g class="ds" data-m="senang" data-x="' + x + '"><path d="M-34 34Q-40 -2 -17 -13Q-14 -26 -6 -18Q0 -30 6 -18Q14 -26 17 -13Q40 -2 34 34Z" fill="' + ["#fffaf0", "#f7dfb4", "#fffaf0"][i] + '" stroke="' + K + '" stroke-width="4" stroke-linejoin="round"/><g transform="scale(.72)">' + wajah(0, 8, K) + "</g></g>"; }).join("") +
       '<path d="M10 98Q130 140 250 98V172Q250 187 235 187H25Q10 187 10 172Z" fill="#e3b577" stroke="' + K + '" stroke-width="4" stroke-linejoin="round"/><path d="M12 116Q130 158 248 116M12 164Q130 178 248 164" fill="none" stroke="#a8652f" stroke-width="5"/><path d="M44 128V166M88 138V171M130 141V172M172 138V171M216 128V166" stroke="#c68b52" stroke-width="4" stroke-linecap="round"/></svg></div><div class="kukus kt"><svg viewBox="0 0 260 62"><path d="M118 12Q118 3 130 3T142 12V18H118Z" fill="#a8652f" stroke="' + K + '" stroke-width="4"/><path d="M8 44Q60 14 130 14T252 44V50Q252 58 244 58H16Q8 58 8 50Z" fill="#e3b577" stroke="' + K + '" stroke-width="4" stroke-linejoin="round"/><path d="M30 42Q130 14 230 42M70 53L96 22M190 53L164 22M130 54V18" fill="none" stroke="#a8652f" stroke-width="3.500"/></svg></div>') +
 
-    babak("senang", "manis", nS * 88 + 70, tanah + '<div class="teks atas"><h2 class="gede bab">Yang bikin senang</h2></div>' + hati("h0") + hati("h1") + balon(D.senang) + kopi() + susu()) +
+    babak("senang", "manis", nS * 88 + 70, tanah + '<div class="teks atas"><h2 class="gede bab">Yang bikin seneng</h2></div>' + hati("h0") + hati("h1") + balon(D.senang) + kopi() + susu()) +
 
     babak("sedih", "sedih", nD * 88 + 215, '<svg class="tumpah" viewBox="0 0 390 900" preserveAspectRatio="none"><path d="M0 -400H390V770Q376 850 356 780T318 800Q296 900 276 790T236 770Q216 830 200 780T156 800Q134 890 114 790T72 776Q54 860 36 790T0 780Z" fill="#3b2114"/></svg>' + '<div class="hujan"></div>'.repeat(26) + tanah + '<div class="teks atas jdl"><h2 class="gede bab">Ada sedihnya juga</h2></div>' + balon(D.sedih) + '<div class="teks atas baikan"><p class="gede" style="font-size:1.95rem">' + tx(D.baikan) + "</p></div>" + payung + kopi() + susu() + hati()) +
 
-    '<section class="babak surat" id="surat" data-suasana="terang"><h2 class="gede bab">Makasih, ya</h2>' + D.surat.map(function (p) { return "<p>" + kata(p) + "</p>"; }).join("") + '<p class="ttd gede">' + e(D.dari) + '</p><div class="peluk">' + kopi() + susu() + hati() + "</div></section>" +
+    '<section class="babak surat" id="surat" data-suasana="terang"><h2 class="gede bab">Makasih yaa, biii</h2>' + D.surat.map(function (p) { return "<p>" + kata(p) + "</p>"; }).join("") + '<p class="ttd gede">' + e(D.dari) + '</p><div class="peluk">' + kopi() + susu() + hati() + "</div></section>" +
 
     babak("harapan", "hangat", nH * 95 + 70, tanah + '<div class="teks atas"><h2 class="gede bab">Semoga di 2027</h2></div>' + D.harapan.map(function (h) { return '<div class="gula gede"><span>' + tx(h) + "</span></div>"; }).join("") + '<div class="gelas ch" data-m="senang"><svg viewBox="0 0 200 190"><defs><clipPath id="gl"><path d="M12 8H188L170 168Q168 184 152 184H48Q32 184 30 168Z"/></clipPath></defs><path d="M12 8H188L170 168Q168 184 152 184H48Q32 184 30 168Z" fill="#fff3df" opacity=".55"/><g clip-path="url(#gl)"><path class="isi" d="M-200 0Q-150 -14 -100 0T0 0T100 0T200 0T300 0T400 0V260H-200Z" fill="#7a4a2b"/></g><path d="M12 8H188L170 168Q168 184 152 184H48Q32 184 30 168Z" fill="none" stroke="' + K + '" stroke-width="5" stroke-linejoin="round"/><path d="M30 30L42 140" stroke="#fffaf0" stroke-width="7" stroke-linecap="round" opacity=".8"/>' + wajah(100, 112, K) + '</svg></div>') +
 
-    babak("tahun", "pekat", 460, '<div class="lautan"></div><div class="latte"><svg viewBox="0 0 300 280"><g fill="none" stroke="#fff3df" stroke-linejoin="round" stroke-linecap="round"><path class="lh" d="M150 252C40 178 12 122 24 74C40 12 118 8 150 70C182 8 260 12 276 74C288 122 260 178 150 252Z" stroke-width="17"/><path class="lh" d="M150 214C74 160 52 120 60 86C71 46 124 46 150 94C176 46 229 46 240 86C248 120 226 160 150 214Z" stroke-width="15"/><path class="lh" d="M150 176C106 144 92 118 98 98C106 76 134 82 150 116C166 82 194 76 202 98C208 118 194 144 150 176Z" fill="#fff3df" stroke-width="6"/></g></svg></div>' + D.akhir.map(function (f) { return foto(f, "Foto kita").replace('class="foto"', 'class="foto kecil"'); }).join("") + '<svg class="tabur" viewBox="0 0 30 30" width="26"><rect x="3" y="3" width="24" height="24" rx="8" fill="#fffaf0"/><rect x="3" y="3" width="24" height="24" rx="8" fill="none" stroke="#e3c19a" stroke-width="3"/></svg><svg class="tabur" viewBox="0 0 30 30" width="28"><ellipse cx="15" cy="15" rx="9" ry="13" fill="#2b160b"/><path d="M15 3Q9 10 15 15T15 27" fill="none" stroke="#c68b52" stroke-width="2.500"/></svg>'.repeat(9) +
-      '<div class="teks tengah tahun gede"></div><div class="teks tengah ucap"><h2 class="gede">Selamat tahun baru, ' + e(D.untuk) + "</h2><p>" + tx(D.penutup) + '</p><p class="gede" style="font-size:var(--t-pengantar)">' + e(D.dari) + "</p></div>" + kopi() + susu() + hati());
+    babak("tahun", "pekat", 460, '<div class="lautan"></div><div class="latte"><svg viewBox="0 0 300 280"><g fill="none" stroke="#fff3df" stroke-linejoin="round" stroke-linecap="round"><path class="lh" d="M150 252C40 178 12 122 24 74C40 12 118 8 150 70C182 8 260 12 276 74C288 122 260 178 150 252Z" stroke-width="17"/><path class="lh" d="M150 214C74 160 52 120 60 86C71 46 124 46 150 94C176 46 229 46 240 86C248 120 226 160 150 214Z" stroke-width="15"/><path class="lh" d="M150 176C106 144 92 118 98 98C106 76 134 82 150 116C166 82 194 76 202 98C208 118 194 144 150 176Z" fill="#fff3df" stroke-width="6"/></g></svg></div>' + D.akhir.map(function (f) { return foto(f, "Foto kita").replace('class="foto"', 'class="foto kecil"'); }).join("") + ('<svg class="tabur" viewBox="0 0 74 66" width="30"><path d="' + HATI + '" fill="#4b8fd6" stroke="#2b160b" stroke-width="4" stroke-linejoin="round"/></svg><svg class="tabur" viewBox="0 0 74 66" width="24"><path d="' + HATI + '" fill="#9cc6ee" stroke="#2b160b" stroke-width="4" stroke-linejoin="round"/></svg>').repeat(9) +
+      '<div class="teks tengah tahun gede"></div><div class="teks tengah ucap"><h2 class="gede">' + e(D.salam[0]) + "<br>" + e(D.salam[1]) + "</h2><p>" + tx(D.penutup) + '</p><p><b>' + e(D.dariAkhir) + '</b></p><p class="gede" style="font-size:var(--t-judul)">' + e(D.cinta) + "</p></div>" + kopi() + susu() + biru());
 
   /* ---------- motion helpers ---------- */
   function cl(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
@@ -100,7 +101,7 @@
   }
 
   /* ---------- layout: text keeps its size from the scale, photos take whatever room is left ---------- */
-  var DK = 88, G = 120, CW = 104, CH = 126, L = {};
+  var DK = 40, G = 80, CW = 104, CH = 126, L = {};
   function css(el, k, v) { el.style.setProperty(k, typeof v === "number" ? v + "px" : v); }
   /* step down the type scale, never to a size outside it */
   function muat(n, langkah, ruang) { for (var i = 0; i < langkah.length; i++) { n.style.fontSize = langkah[i] + "rem"; if (n.offsetHeight <= ruang) return; } }
@@ -117,12 +118,12 @@
     top = L.rt = 20 + Math.max(0, Math.min(72, (H - DK - 78 - s - tinggi(ket)) * 0.4)); L.rh = s; L.r = s / 1.08; n = $("#dekat"); css(n, "--rh", s); css(n, "--r", L.r); css(n, "--g", DK + 8); ket.forEach(function (k) { k.style.top = top + s + 34 + "px"; });
     x = $("#dekat .pemanggang"); L.oh = x.offsetWidth * 172 / 300; x.style.bottom = DK + 8 - L.oh * 0.24 + "px";
 
-    n = $("#nginep"); var kf = Math.max(0.72, Math.min(1, H / 780)), dasar = 146; css(n, "--hw", 210 * kf); css(n, "--g", dasar + 6);
+    n = $("#nginep"); var kf = Math.max(0.72, Math.min(1, H / 780)), dasar = DK + 58; css(n, "--hw", 210 * kf); css(n, "--g", dasar + 6);
     s = Math.min(W - 72, H - 32 - tinggi($$("#nginep .nm")) - 20 - (dasar + 90 * kf + 34)); css(n, "--r", s);
     $$(".rumah", n).forEach(function (r) { r.style.bottom = dasar + "px"; }); $$(".pegas", n).forEach(function (r) { r.style.bottom = dasar + 90 * kf + "px"; }); $(".mobil", n).style.bottom = DK - 6 + "px"; $(".garis", n).style.bottom = DK + 6 + "px";
     [["b0", "#edd3ac", 0.42, 90, 7], ["b1", "#d9ab77", 0.6, 60, 10]].forEach(function (b) { var m = $("." + b[0], n); m.setAttribute("viewBox", "0 0 2400 " + H); m.innerHTML = '<path d="' + bukit(b[1], H * b[2], b[3], b[4]) + '" fill="' + b[1] + '"/>'; });
 
-    n = $("#dimsum"); var bw = Math.min(W * 0.64, H * 0.32), kb = 44, jd = 32 + $(".bab", n).offsetHeight; L.bw = bw; L.py = jd + bw * 0.22 + 8;
+    n = $("#dimsum"); var bw = Math.min(W * 0.64, H * 0.32), kb = 16, jd = 32 + $(".bab", n).offsetHeight; L.bw = bw; L.py = jd + bw * 0.22 + 8;
     L.rs = Math.min(W - 72, H - L.py - (kb + bw * 146 / 260) - 26); L.rim = H - kb - bw * 92 / 260; css(n, "--k", bw); css(n, "--r", L.rs); css(n, "--g", DK + 12); $$(".kb, .kd", n).forEach(function (m) { m.style.bottom = kb + "px"; });
 
     [["#senang", G + CH + 40], ["#sedih", G + 222]].forEach(function (b) { var h = 32 + $(b[0] + " .bab").offsetHeight; $$(b[0] + " .n").forEach(function (m) { m.style.bottom = b[1] + "px"; muat(m, [1.56, 1.25, 1, 0.89], H - b[1] - h - 20); }); });
@@ -135,21 +136,21 @@
 
     $$("w").forEach(function (w) { w._y = w.getBoundingClientRect().top + scrollY; });
     adegan.forEach(function (s) { s.top = s.el.getBoundingClientRect().top + scrollY; s.h = s.el.offsetHeight; });
-    henti = []; adegan.forEach(function (s, i) { s.st().forEach(function (p) { henti.push([Math.round(s.top + p * (s.h - H)), i]); }); });
   }
 
-  /* ---------- scenes: own progress 0..1, plus the resting points the "next" button travels to ---------- */
-  function S(id, nama, st, fn) { var el = document.getElementById(id); return { el: el, nama: nama, st: st, q: function (s) { return $(s, el); }, a: function (s) { return $$(s, el); }, fn: fn }; }
+  /* ---------- scenes: own progress 0..1 ---------- */
+  function S(id, fn) { var el = document.getElementById(id); return { el: el, q: function (s) { return $(s, el); }, a: function (s) { return $$(s, el); }, fn: fn }; }
   function label(n, x, y, v, r) { T(n, x, y, r, Math.max(0, v)); O(n, v > 0.02 ? 1 : 0); }
   function urut(n, f) { return Array.apply(0, Array(n)).map(function (_, i) { return f(i); }); }
-  var henti = [], adegan = [
-    S("ketemu", "Ketemu", function () { return [0, 0.375, 0.47, 0.64, 1]; }, function (p, c, t) {
+  var adegan = [
+    S("ketemu", function (p, c, t) {
       var k = c.k || (c.k = c.q(".ch.kopi")), s = c.s || (c.s = c.q(".ch.susu")), g = G - 5, j = io(sg(p, 0.05, 0.32)), mid = W / 2;
       var big = mix(1.3, 1, sg(p, 0.03, 0.14)), hit = Math.sin(sg(p, 0.32, 0.38) * Math.PI), xk = mix(W * 0.06, mid - CW + 6, j), xs = mix(W * 0.94 - CW, mid - 6, j), end = sg(p, 0.6, 0.68);
       k._t1 = 0; s._t0 = 60 * Math.sin(sg(p, 0.19, 0.27) * 9);
       chr(k, xk - end * 14, g, j * 22, -hit * 10, big * (1 - hit * 0.2), big * (1 + hit * 0.1)); chr(s, xs + end * 14, g, j * 22 + 1, hit * 10, big * (1 - hit * 0.2), big * (1 + hit * 0.1));
       mood(k, p > 0.35 ? "cinta" : "senang"); mood(s, p > 0.35 ? "cinta" : p > 0.2 ? "riang" : "senang");
       var o = sg(p, 0.04, 0.13); T(c.q(".sampul"), 0, -o * H * 0.5, 0, 1 - o * 0.1); O(c.q(".sampul"), 1 - sg(p, 0.08, 0.13));
+      var pn = c.q(".panah"); T(pn, 0, calm ? 0 : Math.sin(t / 260) * 5); O(pn, 1 - sg(p, 0, 0.03));
       [[".b1", 0.13, 0.31, xk + CW / 2], [".b2", 0.2, 0.33, xs + CW / 2]].forEach(function (b, i) { var n = c.q(b[0]), v = back(sg(p, b[1], b[1] + 0.04)) * (1 - sg(p, b[2] - 0.02, b[2])), w = n.offsetWidth, x = Math.max(12, Math.min(W - w - 12, b[3] - w / 2)); n.style.bottom = 0; css(n, "--ekor", b[3] - x); T(n, x, -g - CH * 1.32 - 8 - i * 8, 0, Math.max(0, v)); O(n, v > 0.02 ? 1 : 0); });
       var h = c.q(".hati"), hv = back(sg(p, 0.33, 0.37)), hz = sg(p, 0.62, 0.68); h.style.bottom = 0; h.style.left = mid - 37 + "px"; T(h, 0, -g - CH - 26 - sg(p, 0.34, 0.4) * 20, Math.sin(p * 60) * 7, Math.max(0, hv) * (1 - hz)); O(h, hv > 0.02 && hz < 1 ? 1 : 0);
       function show(sel, x, y1, z, w) { var n = c.q(sel), i = sg(p, x, y1), q = z ? sg(p, z, w) : 0; T(n, 0, (1 - out(i)) * 40 - q * 50, 0, mix(0.94, 1, out(i))); O(n, i * (1 - q)); }
@@ -161,7 +162,7 @@
       if (u > 0) { mood(k, "riang"); mood(s, "riang"); }
     }),
 
-    S("dekat", "Makin dekat", function () { var r = [0]; D.momen.forEach(function (m, i) { m.f.forEach(function (_, k) { r.push((mul[i] + 0.52 + 0.55 * k) / tot); }); }); return r; }, function (p, c) {
+    S("dekat", function (p, c) {
       var B = c.b || (c.b = c.a(".roti")), M = c.m || (c.m = c.a(".label")), X = c.x || (c.x = c.a(".ket")), oven = c.o || (c.o = c.q(".pemanggang")), q = p * tot, up = 0, sq = 0, lever = 0, vis = L.oh * 0.76, slot = H - DK - 8 - vis + 26;
       D.momen.forEach(function (m, i) {
         var u = q - mul[i], a1 = back(sg(u, 0.3, 0.42)), a2 = out(sg(u, 0.3, 0.44)), z = i === nM - 1 ? 0 : sg(u, m.l - 0.24, m.l - 0.1);
@@ -181,7 +182,7 @@
       T(oven, 0, (1 - up) * (vis + 20), 0, 1 + sq, 1 - sq); c.q(".tuas").setAttribute("transform", "translate(0 " + lever * 52 + ")"); mood(c.q(".pemanggang .muka"), sq < 0 ? "riang" : "senang");
     }),
 
-    S("nginep", "Nginep", function () { return [0.28 / (nN + 1)].concat(urut(nN, function (i) { return i === nN - 1 ? 1 : (i + 1.16) / (nN + 1); })); }, function (p, c, t) {
+    S("nginep", function (p, c, t) {
       var q = p * (nN + 1), i = Math.floor(q), u = q - i, pos = i + (i >= nN ? 0 : io(sg(u, 0.32, 0.98))), hs = c.h1 || (c.h1 = c.a(".halte")), nm = c.n || (c.n = c.a(".nm")), gap = Math.max(W * 1.05, 330), road;
       if (q < 1) pos = io(sg(q, 0.35, 0.98)); pos = Math.min(nN, pos); road = pos * gap;
       var j = 1 - sg(q, 0.45, 0.65); T(c.q(".jdl"), (1 - j) * -60, 0, 0); O(c.q(".jdl"), j);
@@ -197,7 +198,7 @@
       c.a(".roda").forEach(function (w) { w.setAttribute("transform", "rotate(" + (road + sg(q, 0.05, 0.35) * W) * 2.6 % 360 + " " + w.dataset.x + " 100)"); });
     }),
 
-    S("dimsum", "Dimsum", function () { return urut(nF, function (i) { return i === nF - 1 ? 1 : (i + 0.6) / nF; }); }, function (p, c) {
+    S("dimsum", function (p, c) {
       var q = p * nF, A = c.n || (c.n = c.a(".saji")), X = c.x || (c.x = c.a(".sebut")), up = 0, wob = 0, r = L.rs, lh = L.bw * 62 / 260;
       A.forEach(function (n, i) {
         var u = q - i, v = sg(u, 0.12, 0.36), dn = i === nF - 1 ? 0 : sg(u, 0.84, 0.98), b = back(v) * (1 - io(dn)), on = v > 0 && dn < 1;
@@ -209,7 +210,7 @@
       c.a(".ds").forEach(function (g, i) { var h = Math.min(1, Math.max(0, up)); g.setAttribute("transform", "translate(" + g.dataset.x + " " + (mix(112, 74, h) - Math.abs(Math.sin(q * 12 + i * 1.1)) * 9 * h) + ")"); mood(g, h > 0.5 ? "riang" : "senang"); });
     }),
 
-    S("senang", "Senang", function () { return urut(nS, function (i) { return Math.min(1, (i + 0.87) / (nS + 0.55)); }); }, function (p, c) {
+    S("senang", function (p, c) {
       var q = p * (nS + 0.55) - 0.35, g = G - 5, k = c.k || (c.k = c.q(".ch.kopi")), s = c.s || (c.s = c.q(".ch.susu")), A = c.n || (c.n = c.a(".n"));
       A.forEach(function (n, i) { var u = q - i, v = back(sg(u, 0, 0.18)), z = i === nS - 1 ? 0 : sg(u, 0.88, 1); T(n, 0, -z * H * 0.5, Math.sin(u * 9) * 0.9 + z * (i % 2 ? 12 : -12), Math.max(0, v) * (1 - z * 0.3)); O(n, v > 0.02 ? 1 - z : 0); });
       var ph = p * nS * 11, j1 = Math.abs(Math.sin(ph)), j2 = Math.abs(Math.sin(ph + 1.57)); k._t0 = 70 * j1; s._t0 = 60 * j2; s._t1 = -60 * j2;
@@ -217,7 +218,7 @@
       [0, 1].forEach(function (i) { var h = c.q(".h" + i), v = (p * 3.4 + i / 2) % 1; h.style.bottom = 0; h.style.left = W * [0.18, 0.76][i] - 37 + "px"; T(h, Math.sin(v * 9 + i) * 14, -g - 40 - v * H * 0.45, Math.sin(v * 12) * 14, 0.3 + 0.3 * Math.sin(v * Math.PI)); O(h, Math.min(1, Math.sin(v * Math.PI) * 3)); });
     }),
 
-    S("sedih", "Sedih", function () { return urut(nD, function (i) { return (i + 1.05) / (nD + 1.75); }).concat(1); }, function (p, c) {
+    S("sedih", function (p, c) {
       var q = p * (nD + 1.75), spill = sg(q, 0, 0.42), g = G - 5, k = c.k || (c.k = c.q(".ch.kopi")), s = c.s || (c.s = c.q(".ch.susu")), A = c.n || (c.n = c.a(".n")), R = c.r || (c.r = c.a(".hujan"));
       T(c.q(".tumpah"), 0, mix(-H * 1.3, 0, spill)); var w = q - 0.5, fin = q - nD - 0.5, near = io(sg(fin, 0.08, 0.5)), dry = sg(fin, 0.55, 0.9);
       R.forEach(function (r, i) { var v = (p * (7 + i % 4) + i * 0.618) % 1; T(r, (i * 0.381966 % 1) * W, v * H * 0.84, 0); O(r, sg(spill, 0.6, 1) * (1 - dry) * 0.6); });
@@ -229,14 +230,14 @@
       var h = c.q(".hati"), hv = back(sg(fin, 0.62, 0.8)); h.style.bottom = 0; h.style.left = W / 2 - 37 + "px"; T(h, 0, -g - CH * 0.5 - 176, Math.sin(p * 80) * 6, Math.max(0, hv) * 0.8); O(h, hv > 0.02 ? 1 : 0);
     }),
 
-    S("surat", "Makasih", function () { var e = adegan[6], n = Math.max(1, Math.ceil((e.h - H) / (H * 0.55))); return urut(n + 1, function (i) { return i / n; }); }, function (p, c, t, y) {
+    S("surat", function (p, c, t, y) {
       (c.w || (c.w = c.a("w"))).forEach(function (w) { w.classList.toggle("y", w._y < y + H * 0.76); });
       var box = c.q(".peluk"), r = sg(y + H, c.top + c.h - 330, c.top + c.h), k = c.k || (c.k = c.q(".ch.kopi")), s = c.s || (c.s = c.q(".ch.susu")), m = box.clientWidth, j = io(sg(r, 0, 0.6)), hug = sg(r, 0.55, 0.75);
       chr(k, mix(-CW, m / 2 - CW + 14, j), -6, j * 16, hug * 7); chr(s, mix(m, m / 2 - 14, j), -6, j * 16, -hug * 7); mood(k, hug > 0 ? "cinta" : "riang"); mood(s, hug > 0 ? "cinta" : "riang");
       var h = $(".hati", box), v = back(sg(r, 0.65, 0.85)); h.style.bottom = CH + 24 + "px"; h.style.left = m / 2 - 37 + "px"; T(h, 0, 0, Math.sin(p * 90) * 6, Math.max(0, v)); O(h, v > 0.02 ? 1 : 0);
     }),
 
-    S("harapan", "Harapan", function () { return urut(nH, function (i) { return (i + 0.6) / (nH + 0.3); }).concat(1); }, function (p, c) {
+    S("harapan", function (p, c) {
       var q = p * (nH + 0.3) - 0.15, A = c.n || (c.n = c.a(".gula")), g = c.g || (c.g = c.q(".gelas")), gh = L.gh, gy = H - DK - 6 - gh, lvl = 0, sq = 0;
       A.forEach(function (n, i) {
         var u = q - i, a = back(sg(u, 0, 0.2)), f = sg(u, 0.66, 0.9), target = gy + gh * 0.45 - (L.gt + n.offsetHeight / 2);
@@ -248,7 +249,7 @@
       is.setAttribute("transform", "translate(" + (p * 900 % 200) + " " + mix(150, 26, k) + ")"); is.setAttribute("fill", "rgb(" + [mix(172, 214, k), mix(116, 164, k), mix(70, 112, k)].map(Math.round) + ")");
     }),
 
-    S("tahun", "2027", function () { return [0.6, 1]; }, function (p, c, t) {
+    S("tahun", function (p, c, t) {
       var g = DK - 2, cup = c.q(".lautan"), k = c.k || (c.k = c.q(".ch.kopi")), s = c.s || (c.s = c.q(".ch.susu")), cy = L.cy;
       cup.style.top = cy + "px"; T(cup, 0, mix(H * 0.4, 0, out(sg(p, 0, 0.14))), 0, mix(0, 1, out(sg(p, 0, 0.1))) * mix(3, Math.hypot(W, H) / 38, io(sg(p, 0.06, 0.24))));
       c.a(".lh").forEach(function (l, i) { var n = l._l || (l._l = l.getTotalLength()), v = io(sg(p, 0.16 + i * 0.05, 0.3 + i * 0.05)); l.style.strokeDasharray = n; l.style.strokeDashoffset = n * (1 - v); l.style.strokeOpacity = v > 0 ? 1 : 0; if (i === 2) l.style.fillOpacity = sg(p, 0.36, 0.4); });
@@ -263,43 +264,12 @@
     })
   ];
 
-  /* ---------- dock ---------- */
-  var IK = 'fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"';
-  var dok = document.createElement("nav"); dok.className = "dok sembunyi"; dok.setAttribute("aria-label", "Bagian cerita");
-  dok.innerHTML = '<button class="bagian" type="button" aria-haspopup="dialog"><span class="nama"></span><span class="ruas" aria-hidden="true">' + "<i></i>".repeat(adegan.length) + '</span></button><button class="suka" type="button" aria-label="Kirim hati"><svg viewBox="0 0 74 66" fill="currentColor"><path d="' + HATI + '"/></svg></button><button class="lanjut ajak" type="button" aria-label="Lanjut"><svg viewBox="0 0 26 26" ' + IK + '><path d="M13 4V21M5.500 14L13 21.500L20.500 14"/></svg></button>';
-  var daftar = document.createElement("dialog"); daftar.className = "daftar"; daftar.setAttribute("aria-labelledby", "jdaftar");
-  daftar.innerHTML = '<h2 class="gede" id="jdaftar">Mau lihat yang mana?</h2>' + adegan.map(function (s, i) { return '<button type="button" data-i="' + i + '">' + e(s.nama) + "</button>"; }).join("");
-  document.body.append(dok, daftar);
-  var nama = $(".nama", dok), ruas = $$("i", dok), lanjut = $(".lanjut", dok), kini = -1;
   function getar(n) { if (navigator.vibrate) try { navigator.vibrate(n); } catch (x) {} }
-  function kabar(y) {
-    var i = 0; adegan.forEach(function (s, n) { if (y >= s.top - H * 0.4) i = n; });
-    if (i !== kini) { kini = i; nama.textContent = adegan[i].nama; if (!calm && nama.animate) nama.animate([{ transform: "translateY(12px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 260, easing: "ease-out" }); }
-    ruas.forEach(function (r, n) { var s = adegan[n], v = n < i ? 1 : n > i ? 0 : cl((y - s.top + H * 0.4) / (s.h - H * 0.6)); if (r._v !== v) { r._v = v; r.style.setProperty("--n", v.toFixed(3)); } });
-    var habis = y > henti[henti.length - 1][0] - 8; if (habis !== lanjut._h) { lanjut._h = habis; lanjut.classList.toggle("ulang", habis); lanjut.setAttribute("aria-label", habis ? "Ulang dari awal" : "Lanjut"); }
-    if (y > 40) lanjut.classList.remove("ajak");
-  }
-  /* travel at reading speed so the animation in between still plays; any touch gives control back */
-  var jalan = null;
-  function pergi(ke) {
-    var dari = scrollY, d = ke - dari, lama = Math.max(650, Math.min(2300, Math.abs(d) / H * 1250)), t0 = null, me = jalan = { ke: ke };
-    if (calm) { jalan = null; return scrollTo(0, ke); }
-    requestAnimationFrame(function maju(t) { if (jalan !== me) return; if (t0 === null) t0 = t; var v = cl((t - t0) / lama); scrollTo(0, dari + d * io(v)); if (v < 1) requestAnimationFrame(maju); else jalan = null; });
-  }
-  function lompat(y) { jalan = null; scrollTo(0, y); cur = scrollY; reset(); }
-  ["touchstart", "wheel", "keydown"].forEach(function (n) { addEventListener(n, function (ev) { if (!dok.contains(ev.target)) jalan = null; }, { passive: true }); });
-  lanjut.addEventListener("click", function () {
-    getar(8); var y = (jalan ? jalan.ke : scrollY) + 12, n = henti.filter(function (h) { return h[0] > y; })[0];
-    if (n) pergi(n[0]); else if (!jalan) lompat(0);
-  });
-  $(".bagian", dok).addEventListener("click", function () { getar(8); jalan = null; $$("button", daftar).forEach(function (b, i) { if (i === kini) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); }); daftar.showModal(); if (!calm) daftar.animate([{ transform: "translateY(100%)" }, { transform: "none" }], { duration: 300, easing: "cubic-bezier(.2,.9,.3,1)" }); });
-  daftar.addEventListener("click", function (ev) { var b = ev.target.closest("button"); if (b) { getar(8); daftar.close(); lompat(henti.filter(function (h) { return h[1] === +b.dataset.i; })[0][0]); } else if (ev.target === daftar && ev.clientY < daftar.getBoundingClientRect().top) daftar.close(); });
-
   /* hearts */
-  function terbang(x, y, n, tinggi) {
-    getar(12); if (calm || !dok.animate) n = 1;
+  function terbang(x, y, n, tinggi, warna) {
+    getar(12); if (calm) n = 1;
     for (var i = 0; i < n; i++) (function (i) {
-      var h = document.createElement("div"); h.className = "terbang"; h.innerHTML = '<svg viewBox="0 0 74 66"><path d="' + HATI + '" fill="#c2552f" stroke="' + K + '" stroke-width="4" stroke-linejoin="round"/></svg>'; document.body.append(h);
+      var h = document.createElement("div"); h.className = "terbang"; h.innerHTML = '<svg viewBox="0 0 74 66"><path d="' + HATI + '" fill="' + (warna || "#c2552f") + '" stroke="' + K + '" stroke-width="4" stroke-linejoin="round"/></svg>'; document.body.append(h);
       if (!h.animate) return setTimeout(function () { h.remove(); }, 700);
       var s = 0.6 + Math.random() * 0.9, dx = (Math.random() - 0.5) * 190, up = tinggi * (0.5 + Math.random() * 0.5), r = (Math.random() - 0.5) * 50, P = function (a, b, c, d) { return "translate(" + (x + a) + "px," + (y - b) + "px) rotate(" + d + "deg) scale(" + c + ")"; };
       if (calm) { dx = r = 0; up = 60; s = 1; }
@@ -307,12 +277,11 @@
     })(i);
   }
   function kenyal(el, k) { if (!calm && el.animate) el.animate(k.map(function (s) { return { transform: s }; }), { duration: 420, easing: "ease-out" }); }
-  $(".suka", dok).addEventListener("click", function () { var b = this.getBoundingClientRect(); terbang(b.left + b.width / 2, b.top, 9, H * 0.7); kenyal(this.firstChild, ["scale(1)", "scale(1.45) rotate(-10deg)", "scale(.9)", "scale(1)"]); });
   var tap = 0, tg = null;
   app.addEventListener("click", function (ev) {
-    var c = ev.target.closest(".ch"), f = ev.target.closest(".foto"), n = Date.now();
-    if (c) { getar(8); kenyal(c.firstChild, ["scale(1)", "scale(1.16,.8)", "translateY(-22px) scale(.92,1.12)", "scale(1.08,.92)", "scale(1)"]); var b = c.getBoundingClientRect(); terbang(b.left + b.width / 2, b.top, 2, 90); }
-    else if (f) { if (n - tap < 340 && tg === f) { terbang(ev.clientX, ev.clientY, 7, 220); tap = 0; } else { tap = n; tg = f; } kenyal(f.firstChild, ["scale(1)", "scale(1.05)", "scale(1)"]); }
+    var warna = ev.target.closest("#tahun") ? "#4b8fd6" : "", c = ev.target.closest(".ch"), f = ev.target.closest(".foto"), n = Date.now();
+    if (c) { getar(8); kenyal(c.firstChild, ["scale(1)", "scale(1.16,.8)", "translateY(-22px) scale(.92,1.12)", "scale(1.08,.92)", "scale(1)"]); var b = c.getBoundingClientRect(); terbang(b.left + b.width / 2, b.top, 2, 90, warna); }
+    else if (f) { if (n - tap < 340 && tg === f) { terbang(ev.clientX, ev.clientY, 7, 220, warna); tap = 0; } else { tap = n; tg = f; } kenyal(f.firstChild, ["scale(1)", "scale(1.05)", "scale(1)"]); }
   });
 
   /* ---------- scroll drives everything ---------- */
@@ -322,16 +291,15 @@
     var live = false;
     adegan.forEach(function (s) {
       if (cur > s.top + s.h + 60 || cur + H < s.top - 60) { if (s.on === false) return; s.on = false; } else s.on = true;
-      s.fn(cl((cur - s.top) / (s.h - H)), s, t, cur); if (s.on && s.el.id === "tahun") live = true;
+      s.fn(cl((cur - s.top) / (s.h - H)), s, t, cur); if (s.on && (s.el.id === "tahun" || s.el.id === "ketemu" && cur < H * 0.4)) live = true;
     });
-    kabar(cur); if (cur !== to || live && !calm) requestAnimationFrame(draw); else busy = false;
+    if (cur !== to || live && !calm) requestAnimationFrame(draw); else busy = false;
   }
   function wake() { if (!busy) { busy = true; was = performance.now(); requestAnimationFrame(draw); } }
   function reset() { layout(); adegan.forEach(function (s) { s.on = true; }); wake(); }
   addEventListener("scroll", wake, { passive: true });
   var lw = 0, lh = 0; function rs() { var w = app.clientWidth, h = $(".panggung").clientHeight; if (w !== lw || h !== lh) { lw = w; lh = h; reset(); } } addEventListener("resize", rs); rs();
   addEventListener("load", reset); if (document.fonts) document.fonts.ready.then(reset);
-  void dok.offsetWidth; dok.classList.remove("sembunyi"); window.__henti = function () { return henti; };
   }
 
   /* ---------- the door. Content is shared with /pikacu, so both pages always tell the same story ---------- */
