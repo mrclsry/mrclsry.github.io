@@ -45,6 +45,7 @@
   function mulai(D) {
   var a = D.mulaiJalan.split("-"), start = new Date(+a[0], a[1] - 1, +a[2]), now = new Date();
   var hari = Math.max(0, Math.round((new Date(now.getFullYear(), now.getMonth(), now.getDate()) - start) / 864e5));
+  var tgl = start.toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
   var nM = D.momen.length, nN = D.nginep.length, nS = D.senang.length, nD = D.sedih.length, nH = D.harapan.length, nF = D.favorit.foto.length;
   /* one slice of toast per photo; "ganti" keeps one slice whose picture changes while you scroll */
   function roti(m, i) {
@@ -57,8 +58,8 @@
 
   app.innerHTML =
     babak("ketemu", 500, "--bg:#f7ead6", '<div class="tanah" style="--t:17%;--warna:#c68b52"></div><div class="teks judul"><h1 class="gede"><i>' + e(D.judul[0]) + '</i><i class="s">' + e(D.judul[1]) + '</i></h1><p>' + e(D.sampul) + '</p></div>' +
-      '<div class="teks awal"><h2 class="gede">Awal kita jalan</h2><p style="font-size:1.35rem;font-weight:700;margin-top:10px">' + e(start.toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" })) + '</p></div><div class="teks hari"><h2 class="gede">Sudah</h2><b class="gede">0</b><h2 class="gede">hari bareng</h2></div><div class="teks kisah"><p style="font-size:1.11em;font-weight:700">' + e(D.ceritaMulai) + "</p></div>" +
-      '<div class="bingkai">' + foto(D.fotoSampul, "Foto berdua") + "</div>" + kopi() + susu() + '<div class="balon b1">' + e(D.sapaKopi) + '</div><div class="balon b2">' + e(D.sapaSusu) + "</div>" + hati() +
+      '<div class="teks awal"><h2 class="gede">Awal kita jalan</h2><p style="font-size:1.35rem;font-weight:700;margin-top:10px">' + e(tgl) + '</p></div><div class="teks hari"><h2 class="gede">Sudah</h2><b class="gede">0</b><h2 class="gede">hari bareng</h2></div><div class="teks kisah"><p style="font-size:1.11em;font-weight:700">' + e(D.ceritaMulai) + "</p></div>" +
+      '<div class="bingkai">' + foto(D.fotoSampul, "Pertama kali jalan") + '<b class="cap">' + e(tgl) + "</b></div>" + kopi() + susu() + '<div class="balon b1">' + e(D.sapaKopi) + '</div><div class="balon b2">' + e(D.sapaSusu) + "</div>" + hati() +
       '<svg class="panah" viewBox="0 0 30 40" fill="none" stroke="#2b160b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4V35M4 24L15 35L26 24"/></svg>') +
 
     babak("dekat", (nM + 0.7) * 92 + 60, "--bg:#c68b52", '<div class="tanah" style="--t:9%;--warna:#7a4a2b"></div><div class="teks buka" style="top:9%"><h2 class="gede jd">Terus kita makin dekat</h2><p>' + e(D.ceritaDekat) + "</p></div>" + D.momen.map(function (m, i) { return '<h3 class="bulan gede">' + e(m.bulan) + '</h3>' + roti(m, i) + '<div class="teks ket"><h3 class="gede">' + e(m.judul) + "</h3><p>" + e(m.cerita) + "</p></div>"; }).join("") +
@@ -278,7 +279,7 @@
   }
 
   /* ---------- the door: everything personal stays encrypted until the right words are typed ---------- */
-  var berkas = fetch("isi.enc?v=7").then(function (r) { if (!r.ok) throw new Error("muat"); return r.arrayBuffer(); }); berkas.catch(function () {});
+  var berkas = fetch("isi.enc?v=8").then(function (r) { if (!r.ok) throw new Error("muat"); return r.arrayBuffer(); }); berkas.catch(function () {});
   function buka(sandi) {
     var teks = new TextEncoder().encode(sandi.trim().toLowerCase()), f;
     return berkas.then(function (b) { f = new Uint8Array(b); return crypto.subtle.importKey("raw", teks, "PBKDF2", false, ["deriveKey"]); })
