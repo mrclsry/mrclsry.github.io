@@ -279,7 +279,7 @@
   }
 
   /* ---------- the door: everything personal stays encrypted until the right words are typed ---------- */
-  var berkas = fetch("isi.enc?v=8").then(function (r) { if (!r.ok) throw new Error("muat"); return r.arrayBuffer(); }); berkas.catch(function () {});
+  var berkas = fetch("isi.enc?v=9").then(function (r) { if (!r.ok) throw new Error("muat"); return r.arrayBuffer(); }); berkas.catch(function () {});
   function buka(sandi) {
     var teks = new TextEncoder().encode(sandi.trim().toLowerCase()), f;
     return berkas.then(function (b) { f = new Uint8Array(b); return crypto.subtle.importKey("raw", teks, "PBKDF2", false, ["deriveKey"]); })
