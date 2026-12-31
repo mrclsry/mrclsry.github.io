@@ -80,7 +80,7 @@
 
     babak("harapan", "hangat", nH * 95 + 70, tanah + '<div class="teks atas"><h2 class="gede bab">Semoga di 2027</h2></div>' + D.harapan.map(function (h) { return '<div class="gula gede"><span>' + tx(h) + "</span></div>"; }).join("") + '<div class="gelas ch" data-m="senang"><svg viewBox="0 0 200 190"><defs><clipPath id="gl"><path d="M12 8H188L170 168Q168 184 152 184H48Q32 184 30 168Z"/></clipPath></defs><path d="M12 8H188L170 168Q168 184 152 184H48Q32 184 30 168Z" fill="#fff3df" opacity=".55"/><g clip-path="url(#gl)"><path class="isi" d="M-200 0Q-150 -14 -100 0T0 0T100 0T200 0T300 0T400 0V260H-200Z" fill="#7a4a2b"/></g><path d="M12 8H188L170 168Q168 184 152 184H48Q32 184 30 168Z" fill="none" stroke="' + K + '" stroke-width="5" stroke-linejoin="round"/><path d="M30 30L42 140" stroke="#fffaf0" stroke-width="7" stroke-linecap="round" opacity=".8"/>' + wajah(100, 112, K) + '</svg></div>') +
 
-    babak("tahun", "pekat", 460, '<div class="lautan"></div><div class="latte"><svg viewBox="0 0 300 280"><g fill="none" stroke="#fff3df" stroke-linejoin="round" stroke-linecap="round"><path class="lh" d="M150 252C40 178 12 122 24 74C40 12 118 8 150 70C182 8 260 12 276 74C288 122 260 178 150 252Z" stroke-width="17"/><path class="lh" d="M150 214C74 160 52 120 60 86C71 46 124 46 150 94C176 46 229 46 240 86C248 120 226 160 150 214Z" stroke-width="15"/><path class="lh" d="M150 176C106 144 92 118 98 98C106 76 134 82 150 116C166 82 194 76 202 98C208 118 194 144 150 176Z" fill="#fff3df" stroke-width="6"/></g></svg></div>' + D.akhir.map(function (f) { return foto(f, "Foto kita").replace('class="foto"', 'class="foto kecil"'); }).join("") + ('<svg class="tabur" viewBox="0 0 74 66" width="30"><path d="' + HATI + '" fill="#4b8fd6" stroke="#2b160b" stroke-width="4" stroke-linejoin="round"/></svg><svg class="tabur" viewBox="0 0 74 66" width="24"><path d="' + HATI + '" fill="#9cc6ee" stroke="#2b160b" stroke-width="4" stroke-linejoin="round"/></svg>').repeat(9) +
+    babak("tahun", "pekat", 460, '<div class="lautan"></div><div class="latte"><svg viewBox="0 0 300 280"><g fill="none" stroke="#fff3df" stroke-linejoin="round" stroke-linecap="round"><path class="lh" d="M150 252C40 178 12 122 24 74C40 12 118 8 150 70C182 8 260 12 276 74C288 122 260 178 150 252Z" stroke-width="17"/><path class="lh" d="M150 214C74 160 52 120 60 86C71 46 124 46 150 94C176 46 229 46 240 86C248 120 226 160 150 214Z" stroke-width="15"/><path class="lh" d="M150 176C106 144 92 118 98 98C106 76 134 82 150 116C166 82 194 76 202 98C208 118 194 144 150 176Z" fill="#fff3df" stroke-width="6"/></g></svg></div><div class="langit"><canvas></canvas><svg class="siluet" aria-hidden="true"></svg></div>' + D.akhir.map(function (f) { return foto(f, "Foto kita").replace('class="foto"', 'class="foto kecil"'); }).join("") + ('<svg class="tabur" viewBox="0 0 74 66" width="30"><path d="' + HATI + '" fill="#4b8fd6" stroke="#2b160b" stroke-width="4" stroke-linejoin="round"/></svg><svg class="tabur" viewBox="0 0 74 66" width="24"><path d="' + HATI + '" fill="#9cc6ee" stroke="#2b160b" stroke-width="4" stroke-linejoin="round"/></svg>').repeat(9) +
       '<div class="teks tengah tahun gede"></div><div class="teks tengah ucap"><h2 class="gede">' + e(D.salam[0]) + "<br>" + e(D.salam[1]) + "</h2><p>" + tx(D.penutup) + '</p><p><b>' + e(D.dariAkhir) + '</b></p><p class="gede" style="font-size:var(--t-judul)">' + e(D.cinta) + "</p></div>" + kopi() + susu() + biru());
 
   /* ---------- motion helpers ---------- */
@@ -114,6 +114,34 @@
     L.hati = urut(n, function (j) { while (pj[k] < pj[400] * j / n) k++; return t[k]; });
     L.tumpuk = urut(n, function (j) { var b = j < 7 ? 0 : j < 14 ? 1 : 2, m = b < 2 ? (j % 7 - 3) / 3 : [-1.02, 1.02, -0.72, 0.72, -1, 1][j - 14]; return [m * (W / 2 - 14) + (b === 1 ? (m < 0 ? 12 : -12) : 0), H - L.kc * (0.36 + b * 0.62 + (j === 18 || j === 19 ? 0.55 : 0)) + (1 - Math.abs(m)) * L.kc * 0.3, (j * 47 % 50) - 25]; });
   }
+  /* new year's eve: city outline, stars and fireworks */
+  function acak(n) { var x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+  function kota() {
+    var v = $(".siluet"), h = Math.min(H * 0.4, 330), far = "", near = "", lampu = "", x, i, b, t, r, k;
+    v.setAttribute("viewBox", "0 0 " + W + " " + h); v.style.height = h + "px";
+    for (x = -10, i = 0; x < W; i++) { b = 26 + acak(i) * 30; t = h * (0.3 + acak(i + 40) * 0.36); far += "M" + x + " " + h + "V" + t + "h" + b + "V" + h + "Z"; if (acak(i + 9) > 0.6) far += "M" + (x + b / 2 - 1.5) + " " + t + "v-20h3v20Z"; x += b + 2; }
+    for (x = -14, i = 60; x < W; i++) { b = 34 + acak(i) * 34; t = h * (0.5 + acak(i + 40) * 0.26); near += "M" + x + " " + h + "V" + t + "h" + b + "V" + h + "Z";
+      for (r = 0; r < 9; r++) for (k = 0; k * 9 + 12 < b; k++) if (acak(i * 91 + r * 13 + k) > 0.52) lampu += "M" + (x + 6 + k * 9) + " " + (t + 9 + r * 12) + "h4v6h-4Z"; x += b + 3; }
+    var m = W * 0.17, top = h * 0.18, M = function (d, c) { return '<path d="' + d + '" fill="' + c + '"/>'; };
+    v.innerHTML = M(far, "#24416c") + M("M" + (m - 5) + " " + (top + 22) + "h10L" + (m + 9) + " " + h * 0.66 + "h-18Z M" + (m - 27) + " " + h * 0.62 + "h54q-8 16 -18 18V" + h + "h-18V" + (h * 0.62 + 18) + "q-10 -2 -18 -18Z M" + (m - 11) + " " + (top + 16) + "h22v7h-22Z", "#12223f") + M("M" + m + " " + (top - 8) + "q11 12 7 20q-2 5 -7 5t-7 -5q-3 -9 3 -12q3 -2 4 -8Z", "#ffcf7a") + M(near, "#12223f") + M(lampu, "#f6cf8e");
+    var c = $(".langit canvas"), d = Math.min(1.5, devicePixelRatio || 1); c.width = W * d; c.height = H * 0.78 * d; c._d = d; c._t = -99;
+  }
+  var WARNA = ["#9cc6ee", "#fff3df", "#ffcf7a", "#5fa3e6"];
+  function langit(c, t, nyala) {
+    if (!calm && t - c._t < 30 && c._n === nyala) return; c._t = t; c._n = nyala;
+    var g = c.getContext("2d"), i, j; g.setTransform(c._d, 0, 0, c._d, 0, 0); g.clearRect(0, 0, W, H); g.lineCap = "round"; g.fillStyle = "#fff3df";
+    for (i = 0; i < 70; i++) { g.globalAlpha = 0.35 + 0.45 * Math.abs(Math.sin(t / 900 + i * 1.7)); var z = 1 + acak(i + 5) * 1.6; g.fillRect(acak(i) * W, acak(i + 200) * H * 0.62, z, z); }
+    /* six launchers, each repeating with a new place, size and colour; they keep clear of the letter in the middle */
+    if (nyala > 0) for (i = 0; i < 6; i++) {
+      var s = (t / 2900 + i / 6 + 1), n = Math.floor(s), v = s - n, q = n * 6 + i, left = q % 2, low = i > 3, far = acak(q) * (low ? 0.05 : 0.34), x = W * (left ? 0.05 + far : 0.95 - far), y = H * (low ? 0.6 + acak(q + 77) * 0.06 : 0.05 + acak(q + 77) * 0.2), R = low ? 30 + acak(q + 31) * 12 : 48 + acak(q + 31) * 40;
+      g.strokeStyle = WARNA[q % 4];
+      if (v < 0.24) { var a = out(v / 0.24), yy = mix(H * 0.75, y, a); g.globalAlpha = 0.7 * nyala; g.lineWidth = 2; g.beginPath(); g.moveTo(x, yy + 16 * (1 - a) + 4); g.lineTo(x, yy); g.stroke(); continue; }
+      var u = (v - 0.24) / 0.76, e1 = out(u), e0 = out(Math.max(0, u - 0.09)), jt = u * u * 26;
+      g.globalAlpha = nyala * (1 - u) * 0.95;
+      for (j = 0; j < 2; j++) { var N = j ? 12 : 20, rr = R * (j ? 0.55 : 1); g.lineWidth = j ? 2 : 2.4; g.beginPath(); for (var k = 0; k < N; k++) { var an = (k + j * 0.5) / N * Math.PI * 2 + q, cs = Math.cos(an), sn = Math.sin(an); g.moveTo(x + cs * rr * e0, y + sn * rr * e0 + jt); g.lineTo(x + cs * rr * e1, y + sn * rr * e1 + jt); } g.stroke(); }
+    }
+    g.globalAlpha = 1;
+  }
   function layout() {
     W = app.clientWidth; H = $(".panggung").clientHeight; G = DK + Math.max(20, Math.min(56, H * 0.055)); CW = Math.max(84, Math.min(128, H * 0.155)); CH = CW * 146 / 120;
     css(app, "--g", G); css(app, "--cw", CW); $$(".ch").forEach(function (n) { n._g = 0; });
@@ -140,7 +168,7 @@
     n = $("#harapan"); css(n, "--g", DK + 12); x = $(".gelas", n); s = Math.min(200, H * 0.27); x.style.width = s + "px"; x.style.marginLeft = -s / 2 + "px"; x.style.bottom = DK + 6 + "px"; L.gt = 32 + $(".bab", n).offsetHeight + 24; L.gh = s * 0.95;
     $$(".gula", n).forEach(function (m) { m.style.top = L.gt + "px"; muat(m, [1.95, 1.56, 1.25], H - DK - 6 - L.gh - L.gt - 12); });
 
-    n = $("#tahun"); L.kc = Math.min(76, W * 0.158, H * 0.1); css(n, "--kc", L.kc); titik(D.akhir.length); x = $(".latte", n); x.style.top = L.cy - x.offsetHeight / 2 + "px";
+    n = $("#tahun"); L.kc = Math.min(76, W * 0.158, H * 0.1); css(n, "--kc", L.kc); titik(D.akhir.length); kota(); x = $(".latte", n); x.style.top = L.cy - x.offsetHeight / 2 + "px";
     x = $(".tahun", n); x.style.top = H * 0.06 + "px"; s = $(".ucap", n); x.textContent = x.textContent || "2026"; s.style.top = H * 0.06 + x.offsetHeight + 20 + "px"; muat(s, [1, 0.89], H - s.offsetTop - DK - CH * 1.12 - 40);
 
     $$("w").forEach(function (w) { w._y = w.getBoundingClientRect().top + scrollY; });
@@ -272,6 +300,9 @@
       cup.style.top = cy + "px"; T(cup, 0, mix(H * 0.4, 0, out(sg(p, 0, 0.14))), 0, mix(0, 1, out(sg(p, 0, 0.1))) * mix(3, Math.hypot(W, H) / 38, io(sg(p, 0.06, 0.24))));
       c.a(".lh").forEach(function (l, i) { var n = l._l || (l._l = l.getTotalLength()), v = io(sg(p, 0.16 + i * 0.05, 0.3 + i * 0.05)); l.style.strokeDasharray = n; l.style.strokeDashoffset = n * (1 - v); l.style.strokeOpacity = v > 0 ? 1 : 0; if (i === 2) l.style.fillOpacity = sg(p, 0.36, 0.4); });
       var go = io(sg(p, 0.66, 0.76)), la = c.q(".latte"); T(la, 0, 0, 0, 1 + go * 0.5); O(la, 1 - go);
+      /* midnight opens out from the heart */
+      var lg = c.l || (c.l = c.q(".langit")), ng = io(sg(p, 0.655, 0.77)); O(lg, ng > 0 ? 1 : 0);
+      if (ng > 0) { lg.style.clipPath = ng < 1 ? "circle(" + (ng * Math.hypot(W, H + 160)).toFixed(0) + "px at 50% " + cy.toFixed(0) + "px)" : "none"; langit(lg.firstChild, calm ? 4300 : t, sg(p, 0.77, 0.83)); }
       var A = c.n || (c.n = c.a(".kecil"));
       A.forEach(function (f, i) {
         var v = sg(p, 0.36 + i * 0.009, 0.46 + i * 0.009), b = back(v), dr = sg(p, 0.63 + (i * 7 % 20) * 0.005, 0.74 + (i * 7 % 20) * 0.005), d = dr * dr, h = L.hati[i], t0 = L.tumpuk[i], sd = i % 2 ? 1 : -1;
